@@ -1,7 +1,7 @@
 import { IMPORT_FLOW, EXPORT_FLOW, ENS_DEADLINES, DATA_SETS } from "../content/declarations";
 import { PROCEDURE_CODES, CONCEPTS, GIR, MEASURE_TYPES, DOCUMENT_CODES } from "../content/procedures";
 import { UPDATES } from "../content/updates";
-import { GLOSSARY } from "../content/glossary";
+import { GLOSSARY, GLOSSARY_CATEGORIES } from "../content/glossary";
 import { QUIZ } from "../content/quiz";
 import { STRINGS } from "../strings";
 import type { L } from "../types";
@@ -41,6 +41,14 @@ describe("content integrity", () => {
     const terms = GLOSSARY.map((g) => g.term.toLowerCase());
     expect([...terms].sort()).toEqual(terms);
     expect(new Set(terms).size).toBe(terms.length);
+  });
+  it("every glossary entry is bilingual and has a known category", () => {
+    expect(GLOSSARY.length).toBeGreaterThanOrEqual(100);
+    for (const g of GLOSSARY) {
+      expect(GLOSSARY_CATEGORIES).toContain(g.cat);
+      expect(g.def.en.length).toBeGreaterThan(40);
+      expect(g.def.es.length).toBeGreaterThan(40);
+    }
   });
   it("every quiz answer points to an existing option", () => {
     for (const q of QUIZ) {
