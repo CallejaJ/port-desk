@@ -6,6 +6,7 @@ import { BRAND, SITE_NAME } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import Breadcrumbs from "./Breadcrumbs";
+import { TourButton } from "./GuidedTour";
 
 export default function SiteHeader() {
   const { t } = useLang();
@@ -31,8 +32,11 @@ export default function SiteHeader() {
             <span className="beta-badge">Beta</span>
           </div>
           <div className="header-actions">
-            <LanguageToggle />
-            <ThemeToggle />
+            <div className="header-settings" data-tour="settings">
+              <LanguageToggle />
+              <ThemeToggle />
+            </div>
+            <TourButton />
           </div>
         </div>
       </header>

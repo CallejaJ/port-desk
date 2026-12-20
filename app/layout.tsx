@@ -4,6 +4,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MotionProvider from "@/components/MotionProvider";
+import GuidedTour from "@/components/GuidedTour";
 import { AUTHOR, GEO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { SEO_DESCRIPTION, SEO_TITLE, structuredData } from "@/lib/seo";
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SiteHeader />
             <main className="wrap">{children}</main>
             <SiteFooter />
+            <GuidedTour />
           </MotionProvider>
         </LanguageProvider>
       </body>
