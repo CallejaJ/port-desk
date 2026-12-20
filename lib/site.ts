@@ -1,5 +1,5 @@
 // Public URL of the site. Override with NEXT_PUBLIC_SITE_URL when a custom domain is used.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://incoterms2020.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://portdesk.vercel.app").replace(/\/$/, "");
 
 export const SITE_NAME = "PortDesk";
 // Brand split for the header: the second part is painted in --accent.

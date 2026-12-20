@@ -150,7 +150,7 @@ Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical ke
 
    ```env
    # Site
-   NEXT_PUBLIC_SITE_URL=https://incoterms2020.vercel.app
+   NEXT_PUBLIC_SITE_URL=https://portdesk.vercel.app
    ```
 
 3. Start the development server:

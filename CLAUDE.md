@@ -6,7 +6,7 @@ This project follows the **Jorge Calleja Project Standard** (`CallejaJ/project-s
 
 - **Name**: PortDesk (`Port` + accent `Desk`)
 - **Purpose**: Desk guide for port and customs operations in the EU and Spain: Incoterms 2020, customs value, duty and import VAT, TARIC and summary declarations.
-- **URL**: https://incoterms2020.vercel.app (override with `NEXT_PUBLIC_SITE_URL`)
+- **URL**: https://portdesk.vercel.app (override with `NEXT_PUBLIC_SITE_URL`)
 - **Status**: Beta
 - **Version**: 0.2.0 (shown in the footer, kept in sync with `package.json`)
 - **Languages**: ES + EN
