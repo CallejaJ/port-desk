@@ -60,6 +60,23 @@ test("TARIC reader splits a code and links to the EU database", async () => {
   await page.close();
 });
 
+test("self-test draws a random round of 12 and a new round replaces it", async () => {
+  const page = await newPage();
+  await page.goto(`${base}/#quiz`);
+  const items = page.locator("ol.quiz > li");
+  await items.first().waitFor();
+  assert.equal(await items.count(), 12);
+  const first = await page.locator("ol.quiz h3").allInnerTexts();
+  await items.first().locator("button.opt").first().click();
+  assert.equal(await items.first().locator(".alert").count(), 1);
+  await page.getByRole("button", { name: "New round" }).click();
+  const second = await page.locator("ol.quiz h3").allInnerTexts();
+  assert.equal(second.length, 12);
+  assert.notDeepEqual(second, first);
+  assert.equal(await page.locator("ol.quiz .alert").count(), 0);
+  await page.close();
+});
+
 test("language toggle switches the interface to Spanish", async () => {
   const page = await newPage();
   await page.goto(base);

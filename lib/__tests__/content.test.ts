@@ -57,6 +57,12 @@ describe("content integrity", () => {
       expect(bilingual(q.q) && bilingual(q.why)).toBe(true);
     }
   });
+  it("the quiz bank has at least 100 distinct, bilingual questions", () => {
+    expect(QUIZ.length).toBeGreaterThanOrEqual(100);
+    expect(new Set(QUIZ.map((q) => q.q.en)).size).toBe(QUIZ.length);
+    expect(new Set(QUIZ.map((q) => q.q.es)).size).toBe(QUIZ.length);
+    for (const q of QUIZ) expect(q.options.every(bilingual)).toBe(true);
+  });
   it("UI strings exist in both languages with the same keys", () => {
     expect(Object.keys(STRINGS.es).sort()).toEqual(Object.keys(STRINGS.en).sort());
   });
