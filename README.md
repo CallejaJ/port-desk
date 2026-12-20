@@ -1,133 +1,173 @@
-# Rumbo
+# PortDesk
 
-<div align="left">
-    <img src="https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+<div align="center">
+    <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Vitest-2.0-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
-    <img src="https://img.shields.io/badge/npm_workspaces-monorepo-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm workspaces" />
-    <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Motion-12-FFF312?style=for-the-badge&logo=framer&logoColor=black" alt="Motion" />
+    <img src="https://img.shields.io/badge/Jest-30-C21325?style=for-the-badge&logo=jest&logoColor=white" alt="Jest" />
+    <img src="https://img.shields.io/badge/Playwright-E2E-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+    <img src="https://img.shields.io/badge/Incoterms-2020-0D9488?style=for-the-badge" alt="Incoterms 2020" />
+    <img src="https://img.shields.io/badge/Vercel-Hosting-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </div>
 
-<p align="left">
-    <i>Asistente y comparador de Incoterms® 2020 para transitarios y usuarios con poco dominio de los términos de comercio internacional.</i>
+<p align="center">
+    <i>Desk guide for port and customs operations in the EU and Spain: Incoterms 2020, customs value, duty and import VAT, TARIC codes and every summary declaration from the ENS to release.</i>
 </p>
 
-## Cadena de Costes
+## Cost Chain
 
-Todo envío internacional se modela como una cadena canónica de 11 tramos. Cada regla Incoterm asigna el pago de cada tramo al vendedor o al comprador.
+Every international shipment is modelled as a canonical chain of 11 segments. Each Incoterms rule assigns each segment to the seller or the buyer, and the customs engine uses the same chain to decide which costs belong to the customs value and which to the import VAT base.
 
-| Tramo | Nombre | Descripción |
+| Segment | Name | Customs treatment |
 |---|---|---|
-| **S1** | Embalaje | Embalaje y verificación de exportación |
-| **S2** | Carga origen | Carga en las instalaciones del vendedor |
-| **S3** | Interior origen | Transporte interior en origen (*pre-carriage*) |
-| **S4** | Aduana export. | Despacho de exportación |
-| **S5** | THC origen | Manipulación en terminal de origen / carga a bordo |
-| **S6** | Flete | Flete principal (transporte internacional) |
-| **S7** | Seguro | Seguro del transporte principal |
-| **S8** | THC destino | Manipulación en terminal de destino |
-| **S9** | Aduana import. | Despacho de importación + aranceles + IVA |
-| **S10** | Interior destino | Transporte interior en destino (*on-carriage*) |
-| **S11** | Descarga | Descarga en destino final |
+| **S1-S5** | Packing, loading, pre-carriage, export clearance, origin THC | Part of the customs value (before EU entry) |
+| **S6** | Main freight | Customs value up to the EU border; the rest goes to the VAT base |
+| **S7** | Insurance | Part of the customs value |
+| **S8** | Destination THC | VAT base only (after EU entry) |
+| **S9** | Import clearance, duty and VAT | Taxes and broker fee, never in the customs value |
+| **S10-S11** | On-carriage and unloading | VAT base only, up to the first destination in Spain |
 
-## Reglas Incoterms 2020
+## Incoterms 2020 Rules
 
-Las 11 reglas oficiales de la ICC, de menor a mayor responsabilidad del vendedor.
+The 11 ICC rules, from least to most seller responsibility.
 
-| Regla | Modo | Transporte principal | Aduana de importación | Seguro obligatorio | El riesgo se transfiere en |
+| Rule | Mode | Main carriage | Import clearance | Mandatory insurance | Risk passes at |
 |---|---|---|---|---|---|
-| **EXW** | Cualquiera | Comprador | Comprador | — | Instalaciones del vendedor (sin cargar) |
-| **FCA** | Cualquiera | Comprador | Comprador | — | Entrega al transportista en origen |
-| **FAS** | Marítimo | Comprador | Comprador | — | Costado del buque en origen |
-| **FOB** | Marítimo | Comprador | Comprador | — | A bordo del buque en origen |
-| **CFR** | Marítimo | Vendedor | Comprador | — | A bordo del buque en origen |
-| **CIF** | Marítimo | Vendedor | Comprador | ICC C | A bordo del buque en origen |
-| **CPT** | Cualquiera | Vendedor | Comprador | — | Entrega al primer transportista |
-| **CIP** | Cualquiera | Vendedor | Comprador | ICC A | Entrega al primer transportista |
-| **DAP** | Cualquiera | Vendedor | Comprador | — | Lugar de destino (sin descargar) |
-| **DPU** | Cualquiera | Vendedor | Comprador | — | Lugar de destino, ya descargada |
-| **DDP** | Cualquiera | Vendedor | Vendedor | — | Lugar de destino (sin descargar) |
+| **EXW** | Any | Buyer | Buyer | — | Seller's premises, not loaded |
+| **FCA** | Any | Buyer | Buyer | — | Delivery to the carrier at origin |
+| **FAS** | Sea | Buyer | Buyer | — | Alongside the ship at origin |
+| **FOB** | Sea | Buyer | Buyer | — | On board at origin |
+| **CFR** | Sea | Seller | Buyer | — | On board at origin |
+| **CIF** | Sea | Seller | Buyer | ICC C | On board at origin |
+| **CPT** | Any | Seller | Buyer | — | Handover to the first carrier |
+| **CIP** | Any | Seller | Buyer | ICC A | Handover to the first carrier |
+| **DAP** | Any | Seller | Buyer | — | Named place, not unloaded |
+| **DPU** | Any | Seller | Buyer | — | Named place, unloaded |
+| **DDP** | Any | Seller | Seller | — | Named place, not unloaded |
 
-## Asistente Guiado
+## Customs Declarations
 
-Cuatro preguntas en lenguaje llano —modo de transporte, quién organiza el transporte principal, hasta dónde se quiere asumir responsabilidad y quién despacha la importación— alimentan un motor de puntuación que ordena las 11 reglas de mejor a peor ajuste. Pensado para usuarios que no dominan los Incoterms: no exige que el usuario ya sepa qué término elegir.
+An import through an EU port goes through a fixed sequence of declarations, each with its own filer, deadline and system. The Declarations section explains every step with its legal basis; the export path (AES and exit confirmation) is covered the same way.
 
-El motor de recomendación vive en `recommend()` (`packages/core/src/engine.ts`) y filtra primero las reglas válidas para el modo de transporte elegido (`availableRules`) antes de puntuarlas.
+| Step | Declaration | Filer | System | Legal basis |
+|---|---|---|---|---|
+| **1** | Entry summary declaration (ENS) | Carrier and house filers | ICS2 | Art. 127 UCC |
+| **2** | Arrival notification | Vessel or aircraft operator | ICS2 | Art. 133 UCC |
+| **3** | Presentation of goods | Whoever brings the goods in | AEAT G3 | Art. 139 UCC |
+| **4** | Temporary storage declaration | Storage holder or carrier | AEAT G4 / DSDT (sea) | Art. 145 UCC |
+| **5** | Customs declaration (DUA) | Importer or representative | AEAT import (H1, H6, H7) | Art. 158 UCC |
+| **6** | Release (levante) | Customs | AEAT | Art. 194 UCC |
 
-| Elemento | Detalle |
+## Duty and VAT Calculator
+
+The calculator starts from the invoice price and its Incoterm, because the Incoterm tells which logistics costs the price already includes. `customsValue()` in `lib/customsValue.ts` adds buyer-paid costs before EU entry and removes seller-paid costs after it, then applies the TARIC duty, anti-dumping duty and the Spanish import VAT base.
+
+| Element | Detail |
 |---|---|
-| **Entrada** | `WizardAnswers` — transporte, transporte principal, nivel de responsabilidad, importación |
-| **Salida** | `ScoredRule[]` — reglas candidatas ordenadas por puntuación |
-| **Resultado en UI** | Regla recomendada + dos alternativas, con opción de pasar directamente al comparador |
+| **Customs value** | Arts. 70-72 UCC: transaction value plus transport and insurance up to EU entry, with art. 71 additions and art. 72 deductions |
+| **Air freight share** | Configurable percentage of the main freight up to EU entry (Annex 23-01 UCC-IA) |
+| **Import VAT base** | Art. 83 Ley 37/1992: customs value + duties + transport and handling to the first destination in Spain |
+| **Low-value parcels** | `lowValueCharges()`: EUR 3 flat duty per tariff item (1 Jul 2026 to 1 Jul 2028) inside the VAT base, EUR 2 handling fee per item (from 1 Nov 2026) outside it |
+| **Warnings** | DDP prices with taxes inside, air freight fully included, negative values |
 
-## Comparador
+## TARIC Reader
 
-Calcula, para cualquier subconjunto de reglas, cuánto paga cada parte (vendedor/comprador), el coste total de la operación y el punto de transferencia del riesgo, a partir de un valor de mercancía y de los costes por tramo introducidos por el usuario. El despacho de importación (S9) incorpora arancel e IVA calculados sobre una base tipo CIF (valor + flete + seguro) configurable por país.
+`parseTaric()` in `lib/taric.ts` splits a goods code into chapter, HS heading, HS subheading, CN subheading and TARIC subheading, maps the chapter to its HS section and builds a link to the measures in the European Commission TARIC database. The section also lists the six General Interpretative Rules and the TARIC measure types an importer meets most.
 
-El coste total de la operación es invariante entre reglas: lo que cambia es el reparto entre las partes, no el total. La lógica vive en `computeRule()` / `computeAll()` (`packages/core/src/engine.ts`).
+| Level | Digits | Scope |
+|---|---|---|
+| **Chapter** | 2 | Worldwide (HS) |
+| **Heading** | 4 | Worldwide (HS) |
+| **HS subheading** | 6 | Worldwide; used in the ENS |
+| **CN subheading** | 8 | EU; exports and Intrastat |
+| **TARIC subheading** | 10 | EU imports, with all measures |
 
-| Elemento | Detalle |
+## Regulatory Updates
+
+The 2026 updates section is a dated timeline of changes that affect EU and Spanish import and export work, each linked to its official source, filterable by area. Content lives in `lib/content/updates.ts` and is reviewed against AEAT and European Commission publications; the review date is `CONTENT_REVIEWED` in `lib/site.ts`.
+
+| Date | Change |
 |---|---|
-| **Entrada** | `ShipmentInput` — valor, arancel (%), IVA (%), costes por tramo |
-| **Salida** | `RuleResult` — coste vendedor, coste comprador, total, regla |
-| **Vista adicional** | Cadena de costes visual (S1–S11) coloreada por pagador, con el punto de riesgo señalado |
+| **1 Jan 2026** | CBAM definitive period, 50-tonne threshold |
+| **9 Mar 2026** | Air DSDT closed in Spain, G3/G4 only |
+| **1 Jun 2026** | ICS2: valid ENS required for every mode |
+| **1 Jul 2026** | EUR 150 duty relief replaced by a EUR 3 flat duty per item |
+| **1 Nov 2026** | EUR 2 Union Handling Fee per item |
+| **30 Dec 2026** | EUDR applies to large and medium operators |
 
 ## System Architecture
 
 | Component | Role |
 |---|---|
-| **`@incoterms/core`** | Motor de dominio en TypeScript puro: tipos, reglas Incoterms, cálculo de costes y motor de recomendación, sin dependencias de UI |
-| **`@incoterms/web`** | Interfaz React (Vite) que consume `@incoterms/core` y expone el asistente, el comparador y la guía de reglas |
-| **`prototipo/index.html`** | Prototipo HTML autónomo de referencia, sin dependencias ni build, usado para validar la experiencia antes del monorepo |
-| **`docs/DISENO_TECNICO.md`** | Documento de diseño técnico con el dominio completo, casos de uso y hoja de ruta |
+| **App shell** (`app/layout.tsx`) | Metadata, theme script, JSON-LD, language and motion providers |
+| **Workspace** (`components/Workspace.tsx`) | Grouped tabs with `#hash` deep links and the shipment shared by wizard and comparator |
+| **UI components** (`components/`) | Glass header, footer, toggles and one component per section |
+| **Cost engine** (`lib/incoterms.ts`) | Rules, cost split by rule, EU duty and VAT method and wizard scoring |
+| **Customs engine** (`lib/customsValue.ts`) | Customs value, duty, import VAT and low-value e-commerce charges |
+| **TARIC parser** (`lib/taric.ts`) | Code levels, HS sections and TARIC links |
+| **Content** (`lib/content/`) | Bilingual flow steps, ENS deadlines, procedure codes, updates, glossary and quiz |
+| **Hosting** | Static export served by Vercel |
 
 ## Technology Stack
 
-- **Frontend**: React 18.3, Vite 5.4, TypeScript 5.5
-- **Domain engine**: TypeScript puro (`@incoterms/core`), sin dependencias de UI ni de framework
-- **Testing**: Vitest 2.0
-- **Monorepo**: npm workspaces
+- **Frontend**: Next.js 16 (App Router, static export), React 19, TypeScript 5.5
+- **Animation**: Motion 12
+- **Styling**: Global CSS with the shared design tokens, dark and light themes
+- **Testing**: Jest 30 with ts-jest, Playwright for E2E
+- **CI**: GitHub Actions on Node 22
+- **Deployment**: Vercel
 
 ## Key Features
 
-1. **Asistente guiado** — recomienda el Incoterm adecuado a partir de cuatro preguntas en lenguaje llano, sin requerir conocimiento previo.
-2. **Comparador de reglas × costes** — calcula el reparto vendedor/comprador de cualquier subconjunto de las 11 reglas sobre un mismo envío.
-3. **Cadena de costes visual** — descompone el envío en 11 tramos (S1–S11) coloreados por pagador, con el punto de transferencia del riesgo señalado.
-4. **Aranceles e IVA configurables** — el despacho de importación (S9) calcula arancel e IVA sobre una base tipo CIF configurable por país.
-5. **Motor de dominio desacoplado** — `@incoterms/core` es TypeScript puro sin dependencias de UI, reutilizable por otras interfaces o servicios.
-6. **Modo Simple / Experto** — oculta o muestra el desglose completo vendedor/comprador según el nivel de detalle que necesite el usuario.
-7. **Tema claro / oscuro** — con detección automática de la preferencia del sistema operativo.
-8. **Prototipo de referencia** — versión HTML autónoma (`prototipo/index.html`) sin build ni instalación, útil para demos rápidas.
+1. **Invoice-to-customs-value engine** — rebuilds the EU customs value from any Incoterm and shows every cost added or removed with its legal reason
+2. **Summary declaration walkthrough** — ENS, arrival, G3, DSDT/G4, temporary storage, DUA and release, with filer, deadline, system and article
+3. **2026 low-value rules** — EUR 3 flat duty and EUR 2 handling fee with their dates and VAT treatment
+4. **TARIC code reader** — splits any code into its five levels and opens its measures in the EU database
+5. **Dated regulatory timeline** — CBAM, ICS2, EUDR, UCC reform and AEAT changes with official links
+6. **Incoterm wizard and comparator** — recommends a rule from four questions and compares cost split and risk point
+7. **Self-test and glossary** — twelve explained questions and the port and customs acronyms
+8. **Bilingual interface** — Spanish and English with the choice remembered per browser
+9. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`
 
 ## Testing Strategy
 
-El motor de dominio se testea con Vitest en `packages/core/test/engine.test.ts`: integridad de las 11 reglas (segmentos completos, seguro obligatorio solo en CIF/CIP, reglas marítimas correctas), motor de cálculo (reparto vendedor/comprador, coste total invariante entre reglas, sobrecoste del seguro en CIF) y motor de recomendación (respuestas del asistente mapeadas a la regla esperada). Se ejecuta con `npm test`. La interfaz web (`@incoterms/web`) no tiene tests automatizados todavía; se valida manualmente contra el comportamiento de referencia del prototipo HTML.
+Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link and the language switch. CI runs `npm test` and `npm run build` on every pull request.
+
+## Localization
+
+Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical keys, enforced by TypeScript; regulatory content uses `{ en, es }` objects in `lib/content/`. `LanguageProvider` defaults to English, restores the stored choice from `localStorage`, and updates `<html lang>`.
 
 ## Project Setup
 
-1. Instalar dependencias del monorepo:
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Arrancar la web en modo desarrollo:
+2. Create `.env.local`:
+
+   ```env
+   # Site
+   NEXT_PUBLIC_SITE_URL=https://incoterms2020.vercel.app
+   ```
+
+3. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-3. Visitar `http://localhost:5173`
+4. Visit `http://localhost:3000`
 
-4. Otros comandos disponibles:
+5. Run the E2E tests against a production build:
 
    ```bash
-   npm test          # tests del motor (@incoterms/core)
-   npm run build     # compila core + web para producción
-   npm run typecheck # comprobación de tipos de todo el monorepo
+   npm run build
+   npm run test:e2e
    ```
 
 ---
 
-Built for transitarios y equipos de comercio internacional.
+Built for freight forwarders, customs brokers and port operations teams.
