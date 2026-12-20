@@ -339,9 +339,9 @@ export const en = {
   // Quiz
   quizEyebrow: "Learn",
   quizTitle: "Check what you know",
-  quizLead: "Twelve questions on Incoterms, customs value, ENS, temporary storage and 2026 changes. Each answer is explained.",
+  quizLead: (bank: number, round: number) => `${bank} questions on Incoterms, customs value, taxes, TARIC, origin, ENS, procedures, port operations and trade. Each round draws ${round} at random with the options shuffled, and every answer is explained.`,
   quizScore: (ok: number, total: number) => `Score: ${ok} of ${total}`,
-  quizReset: "Reset",
+  quizNewRound: "New round",
   correct: "Correct",
   wrong: "Not quite",
 };
@@ -674,9 +674,9 @@ const es: { [K in Key]: (typeof en)[K] } = {
 
   quizEyebrow: "Aprender",
   quizTitle: "Comprueba lo que sabes",
-  quizLead: "Doce preguntas sobre Incoterms, valor en aduana, ENS, depósito temporal y cambios de 2026. Cada respuesta se explica.",
+  quizLead: (bank: number, round: number) => `${bank} preguntas sobre Incoterms, valor en aduana, impuestos, TARIC, origen, ENS, regímenes, operativa portuaria y comercio. Cada ronda saca ${round} al azar con las opciones desordenadas, y todas las respuestas se explican.`,
   quizScore: (ok: number, total: number) => `Puntuación: ${ok} de ${total}`,
-  quizReset: "Reiniciar",
+  quizNewRound: "Nueva ronda",
   correct: "Correcto",
   wrong: "No exactamente",
 };
