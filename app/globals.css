@@ -949,7 +949,9 @@ button.secondary:disabled {
 .quiz-options {
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  /* Columns stop at 260 px so option buttons fit their text instead of
+     stretching across the panel. */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 260px));
 }
 
 .opt {
@@ -1680,6 +1682,10 @@ table.ledger + table.ledger {
     gap: 10px;
   }
   .fx-legend {
+    grid-template-columns: 1fr;
+  }
+  .options,
+  .quiz-options {
     grid-template-columns: 1fr;
   }
   .area-text small,
