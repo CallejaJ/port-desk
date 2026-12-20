@@ -16,8 +16,9 @@ import Procedures from "./Procedures";
 import Updates from "./Updates";
 import Glossary from "./Glossary";
 import Quiz from "./Quiz";
+import FuelCalculator from "./FuelCalculator";
 
-type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz";
+type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel";
 
 const GROUPS: { label: Key; tabs: { id: TabId; label: Key }[] }[] = [
   { label: "groupIncoterms", tabs: [{ id: "wizard", label: "tabWizard" }, { id: "compare", label: "tabCompare" }, { id: "rules", label: "tabRules" }] },
@@ -31,6 +32,7 @@ const GROUPS: { label: Key; tabs: { id: TabId; label: Key }[] }[] = [
       { id: "updates", label: "tabUpdates" },
     ],
   },
+  { label: "groupTransport", tabs: [{ id: "fuel", label: "tabFuel" }] },
   { label: "groupLearn", tabs: [{ id: "glossary", label: "tabGlossary" }, { id: "quiz", label: "tabQuiz" }] },
 ];
 const ALL_TABS = GROUPS.flatMap((g) => g.tabs.map((t) => t.id));
@@ -105,6 +107,7 @@ export default function Workspace() {
         {tab === "taric" && <TaricExplorer />}
         {tab === "procedures" && <Procedures />}
         {tab === "updates" && <Updates />}
+        {tab === "fuel" && <FuelCalculator />}
         {tab === "glossary" && <Glossary />}
         {tab === "quiz" && <Quiz />}
       </motion.div>

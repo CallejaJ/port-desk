@@ -1411,6 +1411,21 @@ a.primary-link:hover {
   font-weight: 600;
 }
 
+.formula {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 14px;
+}
+
+table.ledger + table.ledger {
+  margin-top: 16px;
+}
+
 /* Glossary and quiz */
 .field.search {
   max-width: 420px;
