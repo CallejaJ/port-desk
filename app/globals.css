@@ -445,6 +445,19 @@ textarea {
   font-size: 14px;
 }
 
+/* Inputs sized to their content, not to the panel: figures and dates stay
+   narrow, selects and free text get a readable cap. */
+input[type="number"],
+input[type="date"] {
+  max-width: 200px;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  max-width: 380px;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -1506,6 +1519,81 @@ a.primary-link:hover {
   font-size: 14px;
 }
 
+.formula-math {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 0 0 18px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.fx {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  color: var(--text);
+  font-family: "Cambria Math", Cambria, "Times New Roman", Times, serif;
+  font-size: 26px;
+}
+
+.fx text {
+  fill: currentColor;
+}
+
+.fx-var {
+  font-style: italic;
+}
+
+.fx-result {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+.fx-op {
+  fill: var(--muted);
+}
+
+.fx-sub {
+  font-size: 16px;
+  font-style: normal;
+}
+
+.fx-bar {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.fx-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 4px 24px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.fx-legend div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.fx-legend dt {
+  min-width: 22px;
+  font-family: "Cambria Math", Cambria, "Times New Roman", Times, serif;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.fx-legend dd {
+  margin: 0;
+  color: var(--muted);
+}
+
 table.ledger + table.ledger {
   margin-top: 16px;
 }
@@ -1535,10 +1623,37 @@ table.ledger + table.ledger {
   margin-bottom: 4px;
 }
 
+.glo-item {
+  display: flex;
+  flex-direction: column;
+}
+
 .glo-item dd {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
+  flex: 1;
+}
+
+.glo-cat {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.seg {
+  flex-wrap: wrap;
+}
+
+.seg-count {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.7;
 }
 
 .quiz {
@@ -1563,6 +1678,9 @@ table.ledger + table.ledger {
   .area-card {
     padding: 10px;
     gap: 10px;
+  }
+  .fx-legend {
+    grid-template-columns: 1fr;
   }
   .area-text small,
   .area-count {
