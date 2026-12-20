@@ -251,6 +251,11 @@ export const en = {
 
   groupTransport: "Transport",
   tabFuel: "Fuel per trip",
+  groupIncotermsHint: "Pick and compare the rule",
+  groupCustomsHint: "Value, taxes and declarations",
+  groupTransportHint: "Inland leg costs",
+  groupLearnHint: "Glossary and self-test",
+  areas: "Areas",
   fuelEyebrow: "Transport",
   fuelTitle: "Fuel cost per round trip",
   fuelLead: "Variable cost of a truck trip: loaded on the way out, empty on the way back. Use it to price inland legs (pre-carriage S3 and on-carriage S10) or to check a haulier's quote.",
@@ -537,6 +542,11 @@ const es: { [K in Key]: (typeof en)[K] } = {
 
   groupTransport: "Transporte",
   tabFuel: "Combustible por viaje",
+  groupIncotermsHint: "Elige y compara la regla",
+  groupCustomsHint: "Valor, tributos y declaraciones",
+  groupTransportHint: "Coste de los tramos interiores",
+  groupLearnHint: "Glosario y autotest",
+  areas: "Áreas",
   fuelEyebrow: "Transporte",
   fuelTitle: "Coste de combustible por viaje de ida y vuelta",
   fuelLead: "Coste variable de un viaje en camión: ida cargado y vuelta en vacío. Sirve para valorar los tramos interiores (pre-carriage S3 y on-carriage S10) o para revisar la oferta de un transportista.",

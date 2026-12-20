@@ -101,7 +101,7 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 | Component | Role |
 |---|---|
 | **App shell** (`app/layout.tsx`) | Metadata, theme script, JSON-LD, language and motion providers |
-| **Workspace** (`components/Workspace.tsx`) | Grouped tabs with `#hash` deep links and the shipment shared by wizard and comparator |
+| **Workspace** (`components/Workspace.tsx`) | Two-level navigation (area cards, then section tabs) with `#hash` deep links and the shipment shared by wizard and comparator |
 | **UI components** (`components/`) | Glass header, footer, toggles and one component per section |
 | **Cost engine** (`lib/incoterms.ts`) | Rules, cost split by rule, EU duty and VAT method and wizard scoring |
 | **Customs engine** (`lib/customsValue.ts`) | Customs value, duty, import VAT and low-value e-commerce charges |

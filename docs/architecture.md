@@ -9,7 +9,7 @@ PortDesk is a static Next.js export that runs entirely in the browser. There is 
 | Component | Location | Role |
 |---|---|---|
 | **App shell** | `app/layout.tsx` | Metadata, theme script, JSON-LD, language and motion providers, header and footer |
-| **Workspace** | `components/Workspace.tsx` | Grouped tab navigation with `#hash` deep links and the shipment shared by wizard and comparator |
+| **Workspace** | `components/Workspace.tsx` | Two-level navigation (area cards, then section tabs) with `#hash` deep links and the shipment shared by wizard and comparator |
 | **Incoterms tools** | `components/Wizard.tsx`, `Comparator.tsx`, `CostChain.tsx`, `RulesGuide.tsx` | Recommendation, cost split by rule and the 11-segment chain |
 | **Customs tools** | `components/DutyCalculator.tsx`, `TaricExplorer.tsx` | Customs value, duty, VAT, low-value charges and the TARIC code reader |
 | **Reference sections** | `components/DeclarationsFlow.tsx`, `Procedures.tsx`, `Updates.tsx`, `Glossary.tsx`, `Quiz.tsx` | Render the content modules |
