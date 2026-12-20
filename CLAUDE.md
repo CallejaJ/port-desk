@@ -6,7 +6,7 @@ This project follows the **Jorge Calleja Project Standard** (`CallejaJ/project-s
 
 - **Name**: PortDesk (`Port` + accent `Desk`)
 - **Purpose**: Desk guide for port and customs operations in the EU and Spain: Incoterms 2020, customs value, duty and import VAT, TARIC and summary declarations.
-- **URL**: https://incoterms2020.vercel.app (override with `NEXT_PUBLIC_SITE_URL`)
+- **URL**: https://portdesk.vercel.app (override with `NEXT_PUBLIC_SITE_URL`)
 - **Status**: Beta
 - **Version**: 0.2.0 (shown in the footer, kept in sync with `package.json`)
 - **Languages**: ES + EN
@@ -72,9 +72,9 @@ The `src/api/` and `src/persistence/` folders from the generic layout map to `ap
 
 - **Palette**: slate backgrounds and turquoise accent. Dark theme is the default; light theme via `html[data-theme="light"]`. Use only the tokens in `docs/design-system.md`; never hard-code a color in a component.
 - **Background**: dot grid on `body` (`radial-gradient` of `--grid-dot`, 16 px).
-- **Layout**: content width `max-width: 1600px`, side padding `40px` (16 px under 640 px). Header, page intro, main and footer share that frame.
+- **Layout**: PortDesk override (ADR 0003): a centred column of `--frame-max: 1280px` with `--frame-pad` side margins of 64 px (32 px under 900 px, 16 px under 640 px). Header, page intro, main and footer share that frame.
 - **Header**: sticky glass bar with logo, brand name with the accent part in `--accent`, **Beta** badge, then the ES/EN toggle and the theme toggle on the right.
-- **Page intro**: breadcrumbs (Jorge Calleja › Project) and a one-paragraph legend under the header.
+- **Page intro**: one-paragraph legend under the header. PortDesk override (ADR 0003): the breadcrumbs stay in the markup and JSON-LD but are visually hidden.
 - **Footer**: `© {year} · Diseño Web Málaga · v{version} · {Beta label}`, with "Diseño Web Málaga" linking to `https://jorgecalleja.dev`.
 - **Shapes**: radius 12 px on panels, 8 to 10 px on inputs and rows, `999px` on pills, badges and primary buttons.
 - **Primary button**: turquoise gradient pill; on hover, the Google-colors conic border spins (`--gmaps-angle`).
