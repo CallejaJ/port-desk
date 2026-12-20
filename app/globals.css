@@ -31,6 +31,8 @@
   --glass-border: rgba(148, 163, 184, 0.18);
   --glass-highlight: rgba(255, 255, 255, 0.06);
   --glass-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+  --tour-scrim: rgba(2, 6, 23, 0.62);
+  --tour-shadow: 0 18px 48px rgba(2, 6, 23, 0.45);
   /* project */
   --seller: #2dd4bf;
   --seller-bg: rgba(45, 212, 191, 0.12);
@@ -63,6 +65,8 @@ html[data-theme="light"] {
   --glass-border: rgba(15, 23, 42, 0.08);
   --glass-highlight: rgba(255, 255, 255, 0.7);
   --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --tour-scrim: rgba(15, 23, 42, 0.45);
+  --tour-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
   /* project */
   --seller: #0f766e;
   --seller-bg: rgba(13, 148, 136, 0.1);
@@ -176,6 +180,12 @@ html[data-theme="light"] .beta-badge {
 }
 
 .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-settings {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1675,5 +1685,171 @@ table.ledger + table.ledger {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Guided tour (same component and styles as MontaPlan) */
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+.tour-blocker {
+  position: fixed;
+  inset: 0;
+}
+.tour-dim {
+  position: fixed;
+  inset: 0;
+  background: var(--tour-scrim);
+}
+/* Foco: un hueco transparente y una sombra enorme que oscurece el resto. */
+.tour-spotlight {
+  position: fixed;
+  border-radius: 12px;
+  border: 2px solid var(--accent-strong);
+  box-shadow: 0 0 0 9999px var(--tour-scrim);
+  pointer-events: none;
+}
+.tour-card {
+  position: fixed;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--tour-shadow);
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+/* Mientras se coloca en el paso nuevo: oculta al instante, aparece con fundido. */
+.tour-card.moving {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.tour-card h2 {
+  margin: 2px 0 6px;
+  font-size: 17px;
+}
+.tour-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.tour-card .tour-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.tour-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.tour-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.tour-dot.done {
+  background: var(--accent);
+  opacity: 0.5;
+}
+.tour-dot.active {
+  background: var(--accent-strong);
+}
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tour-spacer {
+  flex: 1;
+}
+.tour-card .tour-skip {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.tour-card button.primary.tour-next {
+  width: auto;
+  padding: 9px 18px;
+}
+.tour-card .tour-prev {
+  padding: 9px 14px;
+}
+.tour-card .tour-skip,
+.tour-card .tour-prev,
+.tour-card .tour-next {
+  white-space: nowrap;
+}
+/* Al pasar de paso el foco se desliza en vez de saltar. */
+.tour-spotlight.glide {
+  transition: top 0.28s ease, left 0.28s ease, width 0.28s ease, height 0.28s ease;
+}
+/* El texto de cada paso entra con un fundido corto. */
+.tour-text {
+  animation: tour-text-in 0.22s ease;
+}
+@keyframes tour-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Mobile: full-width docked card that stays put between steps. */
+.tour-card.docked {
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-width: 520px;
+  margin: 0 auto;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+.tour-card.docked-bottom {
+  top: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.tour-card.docked-top {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
+@media (max-width: 400px) {
+  .tour-card {
+    padding: 14px 14px 12px;
+  }
+  .tour-actions {
+    gap: 6px;
+  }
+  .tour-card .tour-prev {
+    padding: 9px 12px;
+  }
+  .tour-card button.primary.tour-next {
+    padding: 9px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-spotlight.glide {
+    transition: none;
+  }
+  .tour-text {
+    animation: none;
+  }
+}
+
+
+
+@media print {
+  .tour-root {
+    display: none !important;
   }
 }

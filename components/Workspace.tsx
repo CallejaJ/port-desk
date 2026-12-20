@@ -18,6 +18,7 @@ import Glossary from "./Glossary";
 import Quiz from "./Quiz";
 import FuelCalculator from "./FuelCalculator";
 import { BookIcon, HandshakeIcon, StampIcon, TruckIcon } from "./icons";
+import { TOUR_TAB_EVENT } from "./GuidedTour";
 
 type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel";
 
@@ -75,6 +76,16 @@ export default function Workspace() {
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
+  // The guided tour opens the section of each step.
+  useEffect(() => {
+    const onTour = (e: Event) => {
+      const id = (e as CustomEvent<{ tab: string }>).detail?.tab as TabId;
+      if (ALL_TABS.includes(id)) go(id);
+    };
+    window.addEventListener(TOUR_TAB_EVENT, onTour);
+    return () => window.removeEventListener(TOUR_TAB_EVENT, onTour);
+  }, []);
+
   function go(id: TabId) {
     setTab(id);
     setLastIn((m) => ({ ...m, [groupOf(id).id]: id }));
@@ -84,7 +95,7 @@ export default function Workspace() {
   return (
     <>
       <nav className="nav" aria-label={t("sections")}>
-        <div className="area-grid" role="group" aria-label={t("areas")}>
+        <div className="area-grid" role="group" aria-label={t("areas")} data-tour="areas">
           {GROUPS.map((g) => {
             const on = g.id === active.id;
             return (
@@ -102,7 +113,7 @@ export default function Workspace() {
           })}
         </div>
         {active.tabs.length > 1 && (
-          <div className="tab-row" role="tablist" aria-label={t(active.label)}>
+          <div className="tab-row" role="tablist" aria-label={t(active.label)} data-tour="sections">
             {active.tabs.map((x) => (
               <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} className="tab" onClick={() => go(x.id)}>
                 {tab === x.id && (

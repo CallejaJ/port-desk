@@ -14,13 +14,20 @@ before(async () => {
   browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
 });
 
+/** New page with the guided tour already marked as seen, so it does not cover the app. */
+async function newPage() {
+  const page = await browser.newPage();
+  await page.addInitScript(() => localStorage.setItem("pd_tour_done", "1"));
+  return page;
+}
+
 after(async () => {
   await browser?.close();
   server?.close();
 });
 
 test("wizard recommends FCA for a container handed over at the terminal", async () => {
-  const page = await browser.newPage();
+  const page = await newPage();
   await page.goto(base);
   await page.getByRole("button", { name: /Container or multimodal/ }).click();
   await page.getByRole("button", { name: "Next" }).click();
@@ -35,7 +42,7 @@ test("wizard recommends FCA for a container handed over at the terminal", async 
 });
 
 test("duty calculator adds freight and insurance to an FOB invoice", async () => {
-  const page = await browser.newPage();
+  const page = await newPage();
   await page.goto(`${base}/#calculator`);
   const total = page.locator("table.ledger tr.total").first();
   // 20,000 FOB + 1,400 freight + 90 insurance = 21,490
@@ -44,7 +51,7 @@ test("duty calculator adds freight and insurance to an FOB invoice", async () =>
 });
 
 test("TARIC reader splits a code and links to the EU database", async () => {
-  const page = await browser.newPage();
+  const page = await newPage();
   await page.goto(`${base}/#taric`);
   await page.fill("#taric", "0901210000");
   assert.equal(await page.locator(".levels li").count(), 5);
@@ -54,11 +61,26 @@ test("TARIC reader splits a code and links to the EU database", async () => {
 });
 
 test("language toggle switches the interface to Spanish", async () => {
-  const page = await browser.newPage();
+  const page = await newPage();
   await page.goto(base);
   await page.locator('.lang-btn[data-lang="es"]').click();
   await page.getByRole("button", { name: /^Aduanas/ }).click();
   await page.getByRole("tab", { name: "Declaraciones" }).click();
   assert.match(await page.locator("h1.section-title").innerText(), /De la ENS al levante/);
+  await page.close();
+});
+
+test("guided tour opens on the first visit, opens each section and closes with Esc", async () => {
+  const page = await browser.newPage();
+  await page.goto(base);
+  const card = page.locator(".tour-card");
+  await card.waitFor();
+  assert.match(await card.locator("h2").innerText(), /Welcome to PortDesk/);
+  for (let i = 0; i < 5; i++) await card.locator(".tour-next").click();
+  assert.match(await card.locator("h2").innerText(), /Customs value, duty and VAT/);
+  assert.match(await page.locator("h1.section-title").innerText(), /Customs value/);
+  await page.keyboard.press("Escape");
+  await card.waitFor({ state: "detached" });
+  assert.equal(await page.evaluate(() => localStorage.getItem("pd_tour_done")), "1");
   await page.close();
 });

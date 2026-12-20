@@ -128,11 +128,12 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 6. **Incoterm wizard and comparator** — recommends a rule from four questions and compares cost split and risk point
 7. **Self-test and glossary** — twelve explained questions and the port and customs acronyms
 8. **Bilingual interface** — Spanish and English with the choice remembered per browser
-9. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`
+9. **Guided tour** — a spotlight walkthrough of every area on the first visit, restartable from the header "?" button
+10. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`
 
 ## Testing Strategy
 
-Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link and the language switch. CI runs `npm test` and `npm run build` on every pull request.
+Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link, the language switch and the guided tour. CI runs `npm test` and `npm run build` on every pull request.
 
 ## Localization
 
