@@ -1664,6 +1664,19 @@ table.ledger + table.ledger {
   padding: 0;
   display: grid;
   gap: 14px;
+  /* Two columns of question cards on desktop, answers stacked inside each
+     card, so no empty strip is left at the right of the panel. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quiz .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz .quiz-options {
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
 
 .quiz h3 {
@@ -1672,6 +1685,9 @@ table.ledger + table.ledger {
 
 @media (max-width: 900px) {
   .grid-side {
+    grid-template-columns: 1fr;
+  }
+  .quiz {
     grid-template-columns: 1fr;
   }
 }
