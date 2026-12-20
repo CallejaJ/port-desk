@@ -5,6 +5,9 @@
 }
 
 :root {
+  /* Page frame: centred column with wide side margins */
+  --frame-max: 1280px;
+  --frame-pad: 64px;
   --bg: #0f172a;
   --panel: #1e293b;
   --panel-2: #273449;
@@ -102,11 +105,11 @@ main {
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
-  padding: 10px 40px;
+  padding: 10px var(--frame-pad);
 }
 
 .header-inner {
-  max-width: 1600px;
+  max-width: calc(var(--frame-max) - 2 * var(--frame-pad));
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -246,9 +249,20 @@ html[data-theme="light"] .beta-badge {
 
 .page-intro {
   width: 100%;
-  max-width: 1600px;
+  max-width: var(--frame-max);
   margin: 0 auto;
-  padding: 16px 40px 0;
+  padding: 16px var(--frame-pad) 0;
+}
+
+.breadcrumbs {
+  /* Hidden on screen, kept for screen readers; the JSON-LD BreadcrumbList stays */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .breadcrumbs ol {
@@ -294,9 +308,9 @@ html[data-theme="light"] .beta-badge {
 /* Layout */
 .wrap {
   width: 100%;
-  max-width: 1600px;
+  max-width: var(--frame-max);
   margin: 0 auto;
-  padding: 24px 40px 64px;
+  padding: 24px var(--frame-pad) 64px;
 }
 
 .grid {
@@ -632,7 +646,7 @@ button.secondary:disabled {
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--panel);
-  padding: 18px 40px;
+  padding: 18px var(--frame-pad);
   text-align: center;
   color: var(--muted);
   font-size: 13px;
@@ -1535,6 +1549,9 @@ table.ledger + table.ledger {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --frame-pad: 32px;
+  }
   .grid {
     grid-template-columns: 1fr;
   }
