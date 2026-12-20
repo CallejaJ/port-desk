@@ -1,0 +1,33 @@
+# PortDesk
+
+> PortDesk is a free desk guide for port and customs work in the European Union and Spain. It helps freight forwarders, customs brokers, importers and exporters choose an Incoterms 2020 rule, rebuild the EU customs value from an invoice, estimate duty and Spanish import VAT, read TARIC codes and follow each summary declaration from the ENS to release. It is in public beta, runs entirely in the browser and stores no data.
+
+PortDesk is made by Jorge Calleja (Diseño Web Málaga, Andalucía, Spain). The interface is available in English and Spanish. Regulatory content was last reviewed on 2026-12-20.
+
+## What it does
+
+- Recommends an Incoterms 2020 rule from four plain questions and compares the cost split and risk point of any set of rules.
+- Calculates the EU customs value (arts. 70-72 UCC) from the invoice price and its Incoterm, the TARIC duty, anti-dumping duty and the Spanish import VAT base (art. 83 Ley 37/1992).
+- Calculates low-value e-commerce charges: the EUR 3 flat duty per item (1 Jul 2026 to 1 Jul 2028) and the EUR 2 Union Handling Fee (from 1 Nov 2026).
+- Splits a goods code into chapter, HS heading, HS subheading, CN and TARIC levels and links to the EU TARIC measures.
+- Explains the import flow (ENS in ICS2, arrival, presentation G3, temporary storage DSDT/G4, DUA, controls, release) and the export flow (AES, exit confirmation), with ENS deadlines by mode.
+- Lists dated 2026 changes (CBAM, ICS2, EUR 150 relief removal, handling fee, EUDR, UCC reform) with official sources.
+
+## Limits
+
+- Duty rates must be taken from TARIC for the exact code, origin and date; the tool does not query TARIC.
+- The VAT logic follows Spanish law for mainland Spain and the Balearic Islands; the Canary Islands, Ceuta and Melilla use other taxes.
+- It does not replace a customs representative or the sales contract.
+
+## Privacy
+
+Nothing leaves the browser. There are no accounts and no server calls.
+
+## En español
+
+PortDesk es una guía gratuita de operaciones portuarias y aduaneras en la UE y España: elige el Incoterm, reconstruye el valor en aduana desde la factura, estima aranceles e IVA de importación, interpreta códigos TARIC y sigue cada declaración sumaria, de la ENS al levante, con las novedades de 2026 y sus fuentes oficiales.
+
+## Links
+
+- App: https://incoterms2020.vercel.app/
+- Author: https://jorgecalleja.dev
