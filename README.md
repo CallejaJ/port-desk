@@ -126,7 +126,7 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 4. **TARIC code reader** — splits any code into its five levels and opens its measures in the EU database
 5. **Dated regulatory timeline** — CBAM, ICS2, EUDR, UCC reform and AEAT changes with official links
 6. **Incoterm wizard and comparator** — recommends a rule from four questions and compares cost split and risk point
-7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 111 port, customs, transport, trade and tax terms filterable by topic
+7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 260 port, customs, transport, trade and tax terms filterable by topic
 8. **Bilingual interface** — Spanish and English with the choice remembered per browser
 9. **Guided tour** — a spotlight walkthrough of every area on the first visit, restartable from the header "?" button
 10. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`

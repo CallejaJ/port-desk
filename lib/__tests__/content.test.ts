@@ -43,7 +43,7 @@ describe("content integrity", () => {
     expect(new Set(terms).size).toBe(terms.length);
   });
   it("every glossary entry is bilingual and has a known category", () => {
-    expect(GLOSSARY.length).toBeGreaterThanOrEqual(100);
+    expect(GLOSSARY.length).toBeGreaterThanOrEqual(250);
     for (const g of GLOSSARY) {
       expect(GLOSSARY_CATEGORIES).toContain(g.cat);
       expect(g.def.en.length).toBeGreaterThan(40);
