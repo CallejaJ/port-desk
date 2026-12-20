@@ -5,6 +5,7 @@ import { useLang } from "@/lib/i18n";
 import { fuelCost } from "@/lib/fuel";
 import { eur, parseNum } from "@/lib/format";
 import SectionHead from "./SectionHead";
+import FuelFormula from "./FuelFormula";
 
 function NumField({ id, label, value, onChange, hint, step }: { id: string; label: string; value: number; onChange: (n: number) => void; hint?: string; step?: string }) {
   return (
@@ -37,7 +38,7 @@ export default function FuelCalculator() {
   return (
     <section>
       <SectionHead eyebrow={t("fuelEyebrow")} title={t("fuelTitle")} lead={t("fuelLead")} />
-      <div className="formula code">{t("fuelFormula")}</div>
+      <FuelFormula />
       <div className="grid">
         <div className="panel">
           <h2>{t("fuelData")}</h2>
