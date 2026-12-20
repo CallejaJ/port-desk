@@ -17,13 +17,19 @@ import Updates from "./Updates";
 import Glossary from "./Glossary";
 import Quiz from "./Quiz";
 import FuelCalculator from "./FuelCalculator";
+import { BookIcon, HandshakeIcon, StampIcon, TruckIcon } from "./icons";
 
 type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel";
 
-const GROUPS: { label: Key; tabs: { id: TabId; label: Key }[] }[] = [
-  { label: "groupIncoterms", tabs: [{ id: "wizard", label: "tabWizard" }, { id: "compare", label: "tabCompare" }, { id: "rules", label: "tabRules" }] },
+type Group = { id: string; label: Key; hint: Key; Icon: typeof TruckIcon; tabs: { id: TabId; label: Key }[] };
+
+const GROUPS: Group[] = [
+  { id: "incoterms", label: "groupIncoterms", hint: "groupIncotermsHint", Icon: HandshakeIcon, tabs: [{ id: "wizard", label: "tabWizard" }, { id: "compare", label: "tabCompare" }, { id: "rules", label: "tabRules" }] },
   {
+    id: "customs",
     label: "groupCustoms",
+    hint: "groupCustomsHint",
+    Icon: StampIcon,
     tabs: [
       { id: "calculator", label: "tabCalculator" },
       { id: "flow", label: "tabFlow" },
@@ -32,10 +38,11 @@ const GROUPS: { label: Key; tabs: { id: TabId; label: Key }[] }[] = [
       { id: "updates", label: "tabUpdates" },
     ],
   },
-  { label: "groupTransport", tabs: [{ id: "fuel", label: "tabFuel" }] },
-  { label: "groupLearn", tabs: [{ id: "glossary", label: "tabGlossary" }, { id: "quiz", label: "tabQuiz" }] },
+  { id: "transport", label: "groupTransport", hint: "groupTransportHint", Icon: TruckIcon, tabs: [{ id: "fuel", label: "tabFuel" }] },
+  { id: "learn", label: "groupLearn", hint: "groupLearnHint", Icon: BookIcon, tabs: [{ id: "glossary", label: "tabGlossary" }, { id: "quiz", label: "tabQuiz" }] },
 ];
 const ALL_TABS = GROUPS.flatMap((g) => g.tabs.map((t) => t.id));
+const groupOf = (id: TabId) => GROUPS.find((g) => g.tabs.some((x) => x.id === id)) ?? GROUPS[0];
 
 export type Mode = NonNullable<WizardAnswers["transport"]>;
 
@@ -53,6 +60,9 @@ export default function Workspace() {
   const [tab, setTab] = useState<TabId>("wizard");
   const [shipment, setShipment] = useState<ShipmentState>({ value: 20000, duty: 4, vat: 21, costs: { ...DEFAULT_COSTS }, mode: "sea" });
   const [selected, setSelected] = useState<string[]>(["EXW", "FCA", "CIF", "DAP", "DDP"]);
+  // Last section opened in each area, so switching areas returns to it.
+  const [lastIn, setLastIn] = useState<Record<string, TabId>>({});
+  const active = groupOf(tab);
 
   // Deep links: #calculator, #taric, ... keep the active tab in the URL.
   useEffect(() => {
@@ -67,27 +77,42 @@ export default function Workspace() {
 
   function go(id: TabId) {
     setTab(id);
+    setLastIn((m) => ({ ...m, [groupOf(id).id]: id }));
     history.replaceState(null, "", `#${id}`);
   }
 
   return (
     <>
-      <nav className="tabs" aria-label={t("sections")}>
-        {GROUPS.map((g) => (
-          <div className="tab-group" key={g.label}>
-            <span className="tab-group-label">{t(g.label)}</span>
-            <div className="tab-row" role="tablist">
-              {g.tabs.map((x) => (
-                <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} className="tab" onClick={() => go(x.id)}>
-                  {tab === x.id && (
-                    <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 500, damping: 35 }} />
-                  )}
-                  <span className="tab-text">{t(x.label)}</span>
-                </button>
-              ))}
-            </div>
+      <nav className="nav" aria-label={t("sections")}>
+        <div className="area-grid" role="group" aria-label={t("areas")}>
+          {GROUPS.map((g) => {
+            const on = g.id === active.id;
+            return (
+              <button key={g.id} type="button" className="area-card" aria-pressed={on} onClick={() => go(lastIn[g.id] ?? g.tabs[0].id)}>
+                <span className="area-icon">
+                  <g.Icon size={20} />
+                </span>
+                <span className="area-text">
+                  <b>{t(g.label)}</b>
+                  <small>{t(g.hint)}</small>
+                </span>
+                <span className="area-count">{g.tabs.length}</span>
+              </button>
+            );
+          })}
+        </div>
+        {active.tabs.length > 1 && (
+          <div className="tab-row" role="tablist" aria-label={t(active.label)}>
+            {active.tabs.map((x) => (
+              <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} className="tab" onClick={() => go(x.id)}>
+                {tab === x.id && (
+                  <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                )}
+                <span className="tab-text">{t(x.label)}</span>
+              </button>
+            ))}
           </div>
-        ))}
+        )}
       </nav>
 
       <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>

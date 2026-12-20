@@ -22,3 +22,32 @@ export const MoonIcon = ({ size = 20 }: P) => (
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
   </svg>
 );
+
+export const HandshakeIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M11 17l2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8L15 7.6" />
+    <path d="M14 14l-2.5-2.5M11.5 16.5L9 14" />
+    <path d="M3 11l5-5 4 1 3 3-3 3-2-2" />
+    <path d="M3 11l5 5" />
+  </svg>
+);
+export const StampIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M9 3h6l-1 7h-4z" />
+    <path d="M5 14a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3H5z" />
+    <path d="M5 21h14" />
+  </svg>
+);
+export const TruckIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M2 6h11v10H2zM13 10h4l3 3v3h-7" />
+    <circle cx="6" cy="18" r="2" />
+    <circle cx="17" cy="18" r="2" />
+  </svg>
+);
+export const BookIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+    <path d="M4 19V5M8 7h7M8 11h5" />
+  </svg>
+);

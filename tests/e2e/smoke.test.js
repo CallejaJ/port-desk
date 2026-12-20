@@ -57,6 +57,7 @@ test("language toggle switches the interface to Spanish", async () => {
   const page = await browser.newPage();
   await page.goto(base);
   await page.locator('.lang-btn[data-lang="es"]').click();
+  await page.getByRole("button", { name: /^Aduanas/ }).click();
   await page.getByRole("tab", { name: "Declaraciones" }).click();
   assert.match(await page.locator("h1.section-title").innerText(), /De la ENS al levante/);
   await page.close();
