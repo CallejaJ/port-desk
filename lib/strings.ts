@@ -23,6 +23,10 @@ export const en = {
   tabTaric: "TARIC",
   tabProcedures: "Procedures",
   tabUpdates: "2026 updates",
+  transitFlow: "Diagram with transit",
+  itTitle: "From the quay: import or transit",
+  itNote: "Articles of the Union Customs Code (Regulation (EU) 952/2013). DUA, DSDT and G3/G4 are AEAT systems; NCTS is the EU transit system.",
+  itOr: "or",
   tabGlossary: "Glossary",
   tabQuiz: "Self-test",
 
@@ -190,7 +194,7 @@ export const en = {
   flowEyebrow: "Customs",
   flowTitle: "From the ENS to release: every declaration",
   flowLead:
-    "The life of an import in an EU port, step by step, with who files each declaration, when, in which system and on which legal basis. Then the export path and the ENS deadlines by mode.",
+    "The life of an import in an EU port, step by step, with who files each declaration, when, in which system and on which legal basis. Then the export path, the ENS deadlines by mode and a diagram of the two routes from the quay: import in port or T1 transit.",
   importFlow: "Import",
   exportFlow: "Export",
   who: "Who",
@@ -373,6 +377,10 @@ const es: { [K in Key]: (typeof en)[K] } = {
   tabTaric: "TARIC",
   tabProcedures: "Regímenes",
   tabUpdates: "Novedades 2026",
+  transitFlow: "Esquema con tránsito",
+  itTitle: "Desde el muelle: importar o seguir en tránsito",
+  itNote: "Artículos del Código Aduanero de la Unión (Reglamento (UE) 952/2013). DUA, DSDT y G3/G4 son sistemas de la AEAT; NCTS es el sistema de tránsito de la UE.",
+  itOr: "o",
   tabGlossary: "Glosario",
   tabQuiz: "Autotest",
 
@@ -535,7 +543,7 @@ const es: { [K in Key]: (typeof en)[K] } = {
   flowEyebrow: "Aduanas",
   flowTitle: "De la ENS al levante: todas las declaraciones",
   flowLead:
-    "La vida de una importación en un puerto de la UE, paso a paso: quién presenta cada declaración, cuándo, en qué sistema y con qué base legal. Después, la exportación y los plazos de la ENS por modo.",
+    "La vida de una importación en un puerto de la UE, paso a paso: quién presenta cada declaración, cuándo, en qué sistema y con qué base legal. Después, la exportación, los plazos de la ENS por modo y un esquema de los dos caminos desde el muelle: importar en el puerto o tránsito T1.",
   importFlow: "Importación",
   exportFlow: "Exportación",
   who: "Quién",

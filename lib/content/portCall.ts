@@ -1,21 +1,7 @@
-import type { L } from "../types";
-
-export interface PortCallStep {
-  /** Short label drawn in the diagram box. */
-  label: L;
-  /** Who receives or signs it, drawn under the label. */
-  who: L;
-}
-
-export interface PortCallPhase {
-  title: L;
-  /** Where the work happens. */
-  where: L;
-  steps: PortCallStep[];
-}
+import type { ProcessPhase } from "../types";
 
 /** What the shipping agent (consignatario) handles in one port call, in order. */
-export const PORT_CALL: PortCallPhase[] = [
+export const PORT_CALL: ProcessPhase[] = [
   {
     title: { en: "Before arrival", es: "Antes de la llegada" },
     where: { en: "Ashore, electronic filings", es: "En tierra, por vía electrónica" },

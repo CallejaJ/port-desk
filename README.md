@@ -59,6 +59,16 @@ An import through an EU port goes through a fixed sequence of declarations, each
 | **5** | Customs declaration (DUA) | Importer or representative | AEAT import (H1, H6, H7) | Art. 158 UCC |
 | **6** | Release (levante) | Customs | AEAT | Art. 194 UCC |
 
+## Import and Transit from the Quay
+
+SVG diagram inside the declarations section: once unloaded, goods either clear in the port of arrival or move under Union transit.
+
+| Route | Steps | Legal basis (UCC) |
+|---|---|---|
+| **Arrival** | Arrival notification, presentation (G3), temporary storage declaration (DSDT / G4), up to 90 days in the ADT | Arts. 133, 139, 145, 149 |
+| **Import in port** | DUA H1, risk channel, checks, duty and VAT paid or secured, release, gate out | Arts. 158, 188, 194, 195 |
+| **T1 transit** | NCTS declaration, guarantee, release for transit with MRN and seals, carriage with the TAD, arrival at destination, procedure ended | Arts. 89, 226, 233 |
+
 ## Ship Agent Port Call
 
 What the shipping agent (consignatario) handles in one call, drawn as an SVG diagram in the Transport area.

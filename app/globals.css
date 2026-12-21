@@ -2075,3 +2075,17 @@ table.ledger + table.ledger {
   color: var(--muted);
   font-size: 0.85rem;
 }
+.pc-head-alt {
+  stroke-dasharray: 6 4;
+}
+.pc-fork {
+  fill: none;
+  stroke-dasharray: 6 4;
+}
+.pc-or {
+  fill: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
