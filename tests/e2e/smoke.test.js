@@ -91,7 +91,7 @@ test("port call diagram shows the three phases of the ship agent's work", async 
 test("declarations section shows the import or transit diagram", async () => {
   const page = await newPage();
   await page.goto(`${base}/#flow`);
-  await page.getByRole("button", { name: "Diagram with transit" }).click();
+  await page.getByRole("button", { name: "Transit", exact: true }).click();
   const svg = page.locator("svg.pc-wide");
   await svg.waitFor();
   assert.equal(await svg.locator("rect.pc-head").count(), 3);
