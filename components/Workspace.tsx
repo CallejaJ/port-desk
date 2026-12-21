@@ -17,10 +17,11 @@ import Updates from "./Updates";
 import Glossary from "./Glossary";
 import Quiz from "./Quiz";
 import FuelCalculator from "./FuelCalculator";
+import PortCallDiagram from "./PortCallDiagram";
 import { BookIcon, HandshakeIcon, StampIcon, TruckIcon } from "./icons";
 import { TOUR_TAB_EVENT } from "./GuidedTour";
 
-type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel";
+type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel" | "portcall";
 
 type Group = { id: string; label: Key; hint: Key; Icon: typeof TruckIcon; tabs: { id: TabId; label: Key }[] };
 
@@ -39,7 +40,7 @@ const GROUPS: Group[] = [
       { id: "updates", label: "tabUpdates" },
     ],
   },
-  { id: "transport", label: "groupTransport", hint: "groupTransportHint", Icon: TruckIcon, tabs: [{ id: "fuel", label: "tabFuel" }] },
+  { id: "transport", label: "groupTransport", hint: "groupTransportHint", Icon: TruckIcon, tabs: [{ id: "portcall", label: "tabPortCall" }, { id: "fuel", label: "tabFuel" }] },
   { id: "learn", label: "groupLearn", hint: "groupLearnHint", Icon: BookIcon, tabs: [{ id: "glossary", label: "tabGlossary" }, { id: "quiz", label: "tabQuiz" }] },
 ];
 const ALL_TABS = GROUPS.flatMap((g) => g.tabs.map((t) => t.id));
@@ -143,6 +144,7 @@ export default function Workspace() {
         {tab === "taric" && <TaricExplorer />}
         {tab === "procedures" && <Procedures />}
         {tab === "updates" && <Updates />}
+        {tab === "portcall" && <PortCallDiagram />}
         {tab === "fuel" && <FuelCalculator />}
         {tab === "glossary" && <Glossary />}
         {tab === "quiz" && <Quiz />}

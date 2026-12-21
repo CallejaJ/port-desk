@@ -16,4 +16,4 @@ export const GEO = {
 };
 
 /** Date the regulatory content was last reviewed against official sources. */
-export const CONTENT_REVIEWED = "2026-12-20";
+export const CONTENT_REVIEWED = "2026-12-21";

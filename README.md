@@ -59,6 +59,16 @@ An import through an EU port goes through a fixed sequence of declarations, each
 | **5** | Customs declaration (DUA) | Importer or representative | AEAT import (H1, H6, H7) | Art. 158 UCC |
 | **6** | Release (levante) | Customs | AEAT | Art. 194 UCC |
 
+## Ship Agent Port Call
+
+What the shipping agent (consignatario) handles in one call, drawn as an SVG diagram in the Transport area.
+
+| Phase | Documents | Received or signed by |
+|---|---|---|
+| **Before arrival** | ETA, DUE, IMO FAL forms 1 to 7, Maritime Declaration of Health, ISPS security notification, MARPOL waste notification, cargo manifest and ENS | Port Authority, Capitanía Marítima, Sanidad Exterior, Customs |
+| **On board** | Notice of Readiness, Statement of Facts, supply delivery notes, crew change papers, letters of protest, cash to master receipt | Master, chief officer, agent, receiver |
+| **Departure** | Port clearance, PDA / FDA settlement | Capitanía Marítima, shipowner |
+
 ## Duty and VAT Calculator
 
 The calculator starts from the invoice price and its Incoterm, because the Incoterm tells which logistics costs the price already includes. `customsValue()` in `lib/customsValue.ts` adds buyer-paid costs before EU entry and removes seller-paid costs after it, then applies the TARIC duty, anti-dumping duty and the Spanish import VAT base.
@@ -126,7 +136,7 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 4. **TARIC code reader** — splits any code into its five levels and opens its measures in the EU database
 5. **Dated regulatory timeline** — CBAM, ICS2, EUDR, UCC reform and AEAT changes with official links
 6. **Incoterm wizard and comparator** — recommends a rule from four questions and compares cost split and risk point
-7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 260 port, customs, transport, trade and tax terms filterable by topic
+7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 273 port, customs, transport, trade and tax terms filterable by topic
 8. **Bilingual interface** — Spanish and English with the choice remembered per browser
 9. **Guided tour** — a spotlight walkthrough of every area on the first visit, restartable from the header "?" button
 10. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`

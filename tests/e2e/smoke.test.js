@@ -77,6 +77,17 @@ test("self-test draws a random round of 12 and a new round replaces it", async (
   await page.close();
 });
 
+test("port call diagram shows the three phases of the ship agent's work", async () => {
+  const page = await newPage();
+  await page.goto(`${base}/#portcall`);
+  const svg = page.locator("svg.pc-wide");
+  await svg.waitFor();
+  assert.equal(await svg.locator("rect.pc-head").count(), 3);
+  assert.equal(await svg.locator("rect.pc-box").count(), 15);
+  assert.match(await svg.innerHTML(), /Statement of Facts/);
+  await page.close();
+});
+
 test("language toggle switches the interface to Spanish", async () => {
   const page = await newPage();
   await page.goto(base);
