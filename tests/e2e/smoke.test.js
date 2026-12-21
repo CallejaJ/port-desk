@@ -88,6 +88,18 @@ test("port call diagram shows the three phases of the ship agent's work", async 
   await page.close();
 });
 
+test("declarations section shows the import or transit diagram", async () => {
+  const page = await newPage();
+  await page.goto(`${base}/#flow`);
+  await page.getByRole("button", { name: "Transit", exact: true }).click();
+  const svg = page.locator("svg.pc-wide");
+  await svg.waitFor();
+  assert.equal(await svg.locator("rect.pc-head").count(), 3);
+  assert.equal(await svg.locator("path.pc-fork").count(), 1);
+  assert.match(await svg.innerHTML(), /Transit declaration T1 in NCTS/);
+  await page.close();
+});
+
 test("language toggle switches the interface to Spanish", async () => {
   const page = await newPage();
   await page.goto(base);

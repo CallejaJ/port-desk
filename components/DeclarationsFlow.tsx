@@ -5,6 +5,8 @@ import { useLang } from "@/lib/i18n";
 import { DATA_SETS, DECLARATION_SOURCES, ENS_DEADLINES, EXPORT_FLOW, IMPORT_FLOW, type FlowStep } from "@/lib/content/declarations";
 import SectionHead from "./SectionHead";
 import SourceList from "./SourceList";
+import ProcessDiagram from "./ProcessDiagram";
+import { IMPORT_TRANSIT } from "@/lib/content/importTransit";
 
 function Steps({ steps }: { steps: FlowStep[] }) {
   const { t, lang } = useLang();
@@ -31,7 +33,7 @@ function Steps({ steps }: { steps: FlowStep[] }) {
 
 export default function DeclarationsFlow() {
   const { t, lang } = useLang();
-  const [dir, setDir] = useState<"import" | "export">("import");
+  const [dir, setDir] = useState<"import" | "export" | "diagram">("import");
   return (
     <section>
       <SectionHead eyebrow={t("flowEyebrow")} title={t("flowTitle")} lead={t("flowLead")} />
@@ -39,8 +41,15 @@ export default function DeclarationsFlow() {
         <div className="seg" role="group">
           <button type="button" aria-pressed={dir === "import"} onClick={() => setDir("import")}>{t("importFlow")}</button>
           <button type="button" aria-pressed={dir === "export"} onClick={() => setDir("export")}>{t("exportFlow")}</button>
+          <button type="button" aria-pressed={dir === "diagram"} onClick={() => setDir("diagram")}>{t("transitFlow")}</button>
         </div>
       </div>
+      {dir === "diagram" ? (
+        <figure className="panel pc-figure">
+          <ProcessDiagram phases={IMPORT_TRANSIT} label={t("itTitle")} fork orLabel={t("itOr")} />
+          <figcaption className="pc-note">{t("itNote")}</figcaption>
+        </figure>
+      ) : (
       <div className="grid">
         <div className="panel">
           <Steps steps={dir === "import" ? IMPORT_FLOW : EXPORT_FLOW} />
@@ -71,6 +80,7 @@ export default function DeclarationsFlow() {
           </div>
         </div>
       </div>
+      )}
       <SourceList sources={DECLARATION_SOURCES} />
     </section>
   );
