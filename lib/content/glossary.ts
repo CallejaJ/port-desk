@@ -261,6 +261,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
+    term: "Cash to master",
+    cat: "port",
+    def: {
+      en: "Cash the agent delivers to the master at the master's request, for crew wages or expenses on board. The master signs a receipt, and the amount goes to the disbursement account.",
+      es: "Efectivo que el consignatario entrega al capitán a petición de este, para salarios de la tripulación o gastos a bordo. El capitán firma un recibo y el importe se carga en la cuenta de escala.",
+    },
+  },
+  {
     term: "CBAM",
     cat: "customs",
     def: {
@@ -493,6 +501,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
+    term: "Crew change / Cambio de tripulación",
+    cat: "port",
+    def: {
+      en: "Embarkation and disembarkation of seafarers during a call. The agent handles crew lists, passports, visas, transport and the notification to the border police.",
+      es: "Embarque y desembarque de marinos durante una escala. El consignatario gestiona las listas de tripulantes, pasaportes, visados, traslados y el aviso a la policía de fronteras.",
+    },
+  },
+  {
     term: "Cross-docking",
     cat: "transport",
     def: {
@@ -680,8 +696,8 @@ export const GLOSSARY: GlossaryEntry[] = [
     term: "DUE",
     cat: "port",
     def: {
-      en: "Declaración Única de Escala: single request the shipping agent sends to the Port Authority before a call, covering the berth, services, cargo and dangerous goods.",
-      es: "Declaración Única de Escala: solicitud única que el consignatario envía a la Autoridad Portuaria antes de una escala, con el atraque, los servicios, la carga y las mercancías peligrosas.",
+      en: "Documento Único de Escala: single electronic request the shipping agent files with the Port Authority and the Capitanía Marítima before a call, asking for the berth and the pilotage, towage and mooring services.",
+      es: "Documento Único de Escala: solicitud electrónica única que el consignatario presenta ante la Autoridad Portuaria y la Capitanía Marítima antes de una escala, para pedir atraque y los servicios de practicaje, remolque y amarre.",
     },
   },
   {
@@ -858,6 +874,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     def: {
       en: "Sale or assignment of short-term trade invoices to a factor, which advances cash and collects from the buyers. With recourse the seller keeps the default risk; without recourse the factor takes it.",
       es: "Cesión de facturas comerciales a corto plazo a una entidad de factoring, que anticipa el importe y cobra a los compradores. Con recurso el vendedor mantiene el riesgo de impago; sin recurso lo asume la entidad.",
+    },
+  },
+  {
+    term: "FAL forms / Formularios FAL",
+    cat: "port",
+    def: {
+      en: "IMO standard forms for every port call under the FAL Convention: FAL 1 General Declaration, FAL 2 Cargo Declaration, FAL 3 Ship's Stores, FAL 4 Crew's Effects, FAL 5 Crew List, FAL 6 Passenger List and FAL 7 Dangerous Goods.",
+      es: "Formularios normalizados de la OMI para cada escala según el Convenio FAL: FAL 1 Declaración General, FAL 2 Declaración de carga, FAL 3 Provisiones de a bordo, FAL 4 Efectos de la tripulación, FAL 5 Lista de tripulantes, FAL 6 Lista de pasajeros y FAL 7 Mercancías peligrosas.",
     },
   },
   {
@@ -1221,6 +1245,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
+    term: "Letter of protest / Carta de protesta",
+    cat: "port",
+    def: {
+      en: "Written statement by the master, the agent or the receiver that records a delay, damage or disagreement during the call, to reserve rights for a later claim.",
+      es: "Escrito del capitán, el consignatario o el receptor que deja constancia de un retraso, daño o desacuerdo durante la escala, para reservar derechos ante una reclamación posterior.",
+    },
+  },
+  {
     term: "Levante",
     cat: "customs",
     def: {
@@ -1258,6 +1290,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     def: {
       en: "List of all cargo on a vessel or aircraft. In Spain the sea manifest is sent to customs through the port single window before arrival.",
       es: "Lista de toda la carga del buque o aeronave. En España el manifiesto marítimo se envía a la aduana por la ventanilla única portuaria antes de la llegada.",
+    },
+  },
+  {
+    term: "Maritime Declaration of Health / Declaración Marítima de Sanidad",
+    cat: "port",
+    def: {
+      en: "Statement by the master on the state of health on board, sent before arrival to Sanidad Exterior. It reports illness, deaths or suspected outbreaks during the voyage.",
+      es: "Declaración del capitán sobre el estado de salud a bordo, enviada antes de la llegada a Sanidad Exterior. Informa de enfermedades, fallecimientos o sospechas de brotes durante el viaje.",
     },
   },
   {
@@ -1349,11 +1389,11 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
-    term: "Notice of readiness",
+    term: "Notice of readiness / NOR",
     cat: "port",
     def: {
-      en: "Notice from the master that the ship has arrived and is ready to load or discharge. Under a charter party, laytime starts to count from it.",
-      es: "Aviso del capitán de que el buque ha llegado y está listo para cargar o descargar. En un fletamento, la plancha empieza a contar desde él.",
+      en: "Notice from the master that the ship has arrived and is ready to load or discharge. The agent or the receiver accepts and signs it, and under a charter party laytime starts to count from it.",
+      es: "Aviso del capitán de que el buque ha llegado y está listo para cargar o descargar. El consignatario o el receptor lo aceptan y lo firman, y en un fletamento la plancha empieza a contar desde él.",
     },
   },
   {
@@ -1437,6 +1477,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
+    term: "PDA / FDA",
+    cat: "port",
+    def: {
+      en: "Proforma and Final Disbursement Account: the agent's estimate before the call, and the final settlement after it, of port fees, pilotage, towage, mooring, agency fee and other call expenses.",
+      es: "Proforma y Final Disbursement Account: la estimación del consignatario antes de la escala, y la liquidación final después, de tasas portuarias, practicaje, remolque, amarre, honorarios de agencia y demás gastos de la escala.",
+    },
+  },
+  {
     term: "Pilotage / Practicaje",
     cat: "port",
     def: {
@@ -1474,6 +1522,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     def: {
       en: "Each stop a ship makes at a port on its rotation. The shipping agent files the arrival documents and the terminal books the berth for that call.",
       es: "Cada parada que hace un buque en un puerto de su rotación. El consignatario presenta los documentos de llegada y la terminal reserva el atraque para esa escala.",
+    },
+  },
+  {
+    term: "Port clearance / Despacho de salida",
+    cat: "port",
+    def: {
+      en: "Authorisation from the Capitanía Marítima for the ship to leave port, after checking certificates, crew and pending fees or detentions. Without it the ship cannot sail.",
+      es: "Autorización de la Capitanía Marítima para que el buque salga del puerto, tras comprobar certificados, tripulación y tasas o detenciones pendientes. Sin ella el buque no puede zarpar.",
     },
   },
   {
@@ -1685,11 +1741,43 @@ export const GLOSSARY: GlossaryEntry[] = [
     },
   },
   {
+    term: "Sanidad Exterior",
+    cat: "port",
+    def: {
+      en: "Spanish border health service of the Ministry of Health. In port it receives the Maritime Declaration of Health and can grant free pratique, and it inspects food and goods subject to health control.",
+      es: "Servicio español de sanidad en frontera del Ministerio de Sanidad. En el puerto recibe la Declaración Marítima de Sanidad y puede conceder la libre plática, e inspecciona alimentos y mercancías sujetos a control sanitario.",
+    },
+  },
+  {
     term: "Sea waybill",
     cat: "transport",
     def: {
       en: "Non-negotiable sea transport document: the named consignee collects the goods without presenting an original, so it suits trusted buyers and intra-group shipments.",
       es: "Documento de transporte marítimo no negociable: el destinatario designado retira la mercancía sin presentar un original, por lo que conviene con compradores de confianza y envíos dentro del grupo.",
+    },
+  },
+  {
+    term: "Security notification / Notificación de protección",
+    cat: "port",
+    def: {
+      en: "Pre-arrival information required by the ISPS Code: the ship's security level, its valid certificate and its last ten port calls. The shipping agent sends it to the port before arrival.",
+      es: "Información previa a la llegada que exige el Código PBIP (ISPS): nivel de protección del buque, certificado vigente y sus diez últimas escalas. El consignatario la envía al puerto antes de la llegada.",
+    },
+  },
+  {
+    term: "Ship chandler / Proveedor de buques",
+    cat: "port",
+    def: {
+      en: "Company that supplies ships in port with provisions, stores, spare parts and other goods, delivered alongside with a delivery note signed on board.",
+      es: "Empresa que suministra a los buques en puerto víveres, pertrechos, repuestos y otros bienes, entregados al costado con un albarán firmado a bordo.",
+    },
+  },
+  {
+    term: "Ship delivery note / Albarán de suministro",
+    cat: "port",
+    def: {
+      en: "Receipt for spare parts, stores or supplies delivered to the ship. The master or the chief officer signs it on board, and the supplier invoices against it.",
+      es: "Recibo de los repuestos, provisiones o suministros entregados al buque. Lo firma a bordo el capitán o el primer oficial, y el proveedor factura contra él.",
     },
   },
   {
@@ -1786,6 +1874,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     def: {
       en: "Bank undertaking that pays only if the applicant fails to perform, for example does not pay an open account invoice. It works as a guarantee and is usually subject to ISP98 or UCP 600.",
       es: "Compromiso bancario que solo se paga si el ordenante incumple, por ejemplo si no paga una factura en cuenta abierta. Funciona como una garantía y suele someterse a ISP98 o a las UCP 600.",
+    },
+  },
+  {
+    term: "Statement of Facts / SOF",
+    cat: "port",
+    def: {
+      en: "Time log of the port call: arrival, NOR tendered, berthing, start and end of operations, stoppages and departure. The master and the shipping agent sign it, and it is the basis for laytime and demurrage.",
+      es: "Registro de horas de la escala: llegada, entrega del NOR, atraque, inicio y fin de operaciones, paradas y salida. Lo firman el capitán y el consignatario, y sirve de base para calcular la plancha y las demoras.",
     },
   },
   {
@@ -2090,6 +2186,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     def: {
       en: "Vessel Traffic Service: shore-based radar and radio centre that monitors and guides ship traffic in port approaches and busy straits such as Gibraltar.",
       es: "Vessel Traffic Service: centro de radar y radio en tierra que vigila y orienta el tráfico de buques en las entradas a puerto y en estrechos concurridos como Gibraltar.",
+    },
+  },
+  {
+    term: "Waste notification / Notificación de residuos",
+    cat: "port",
+    def: {
+      en: "Pre-arrival notice under MARPOL and Directive (EU) 2019/883 of the waste the ship will deliver at the port reception facility and the waste kept on board.",
+      es: "Aviso previo a la llegada, según MARPOL y la Directiva (UE) 2019/883, de los residuos que el buque entregará en la instalación de recepción del puerto y de los que mantiene a bordo.",
     },
   },
 ];

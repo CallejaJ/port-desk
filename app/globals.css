@@ -1993,3 +1993,85 @@ table.ledger + table.ledger {
     display: none !important;
   }
 }
+
+/* Ship agent port call diagram */
+.pc-figure {
+  margin: 0;
+  padding: 16px;
+}
+.pc {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+.pc-narrow {
+  display: none;
+  max-width: 420px;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .pc-wide {
+    display: none;
+  }
+  .pc-narrow {
+    display: block;
+  }
+  .pc-figure {
+    padding: 8px;
+  }
+}
+.pc-head {
+  fill: var(--seller-bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.pc-num {
+  fill: var(--accent);
+}
+.pc-num-text {
+  fill: var(--button-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+.pc-title {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+.pc-where {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.pc-rail {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.pc-dot {
+  fill: var(--accent);
+}
+.pc-box {
+  fill: var(--panel-2);
+  stroke: var(--border);
+}
+.pc-label {
+  fill: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.pc-who {
+  fill: var(--muted);
+  font-size: 12.5px;
+}
+.pc-link {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.pc-arrowhead {
+  fill: var(--accent);
+}
+.pc-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
