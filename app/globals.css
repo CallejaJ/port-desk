@@ -1037,7 +1037,7 @@ button.secondary:disabled {
   margin: 8px 0 2px;
 }
 
-.cards .card:not(.best) h3.code {
+.card h3.code:first-child {
   margin-top: 0;
 }
 
