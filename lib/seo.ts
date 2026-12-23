@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import { SECTIONS, pathFor, type SectionId } from "./sections";
 import type { Lang } from "./strings";
 import { AUTHOR, GEO, SITE_NAME, SITE_URL, VERSION } from "./site";
 
-/** Path of each language version. The root is English; the root also honours a stored choice. */
-export const LANG_PATHS: Record<Lang, string> = { en: "/", es: "/es" };
-
-/** Search and link-preview texts of each language version. Images come from tools/scripts/og.mjs. */
+/** Search and link-preview texts of the home page. Images come from tools/scripts/og.mjs. */
 export const SEO: Record<Lang, { title: string; description: string; locale: string; image: string; imageAlt: string }> = {
   en: {
     title: `${SITE_NAME}: Incoterms, EU customs and port operations desk`,
@@ -25,20 +23,29 @@ export const SEO: Record<Lang, { title: string; description: string; locale: str
   },
 };
 
-/** Metadata that changes with the language: title, description, canonical, hreflang and link previews. */
-export function localizedMetadata(lang: Lang): Metadata {
-  const { title, description, locale, image, imageAlt } = SEO[lang];
+/** Title, description and preview image of the home page or of one section. */
+export function pageSeo(lang: Lang, section?: SectionId): { title: string; description: string; image: string; imageAlt: string } {
+  if (!section) return SEO[lang];
+  const { title, description } = SECTIONS[section][lang];
+  return { title: `${title} | ${SITE_NAME}`, description, image: `/og/${lang}/${section}.png`, imageAlt: `${SITE_NAME}: ${title}` };
+}
+
+/** Metadata that changes with the language and section: texts, canonical, hreflang and link previews. */
+export function localizedMetadata(lang: Lang, section?: SectionId): Metadata {
+  const { title, description, image, imageAlt } = pageSeo(lang, section);
+  const url = pathFor(lang, section);
+  const en = pathFor("en", section);
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: LANG_PATHS[lang], languages: { ...LANG_PATHS, "x-default": LANG_PATHS.en } },
+    alternates: { canonical: url, languages: { en, es: pathFor("es", section), "x-default": en } },
     openGraph: {
       type: "website",
-      url: LANG_PATHS[lang],
+      url,
       siteName: SITE_NAME,
       title,
       description,
-      locale,
+      locale: SEO[lang].locale,
       alternateLocale: [SEO[lang === "en" ? "es" : "en"].locale],
       images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLang, type Key } from "@/lib/i18n";
+import { parsePath } from "@/lib/sections";
 
 /** localStorage key: present once the tour was finished or skipped. */
 export const TOUR_KEY = "pd_tour_done";
@@ -13,7 +14,7 @@ export const TOUR_TAB_EVENT = "portdesk:tour-tab";
 type Step = {
   /** data-tour value of the element to highlight. Without it the card is centred. */
   target?: string;
-  /** Section (hash id) the workspace opens before the step is shown. */
+  /** Section (id) the workspace opens before the step is shown. */
   tab?: string;
   title: Key;
   body: Key;
@@ -108,7 +109,7 @@ export default function GuidedTour() {
   const last = index === STEPS.length - 1;
 
   const start = useCallback(() => {
-    returnTo.current = window.location.hash.slice(1);
+    returnTo.current = parsePath(window.location.pathname)?.section ?? "";
     setIndex(0);
     setOpen(true);
   }, []);

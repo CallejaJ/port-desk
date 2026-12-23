@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { useLang, type Key } from "@/lib/i18n";
 import { DEFAULT_COSTS, type Costs, type WizardAnswers } from "@/lib/incoterms";
+import { isSectionId, parsePath, pathFor, type SectionId } from "@/lib/sections";
+import { pageSeo } from "@/lib/seo";
 import { CONTENT_REVIEWED } from "@/lib/site";
 import { longDate } from "@/lib/format";
 import Wizard from "./Wizard";
@@ -21,9 +24,7 @@ import PortCallDiagram from "./PortCallDiagram";
 import { BookIcon, HandshakeIcon, StampIcon, TruckIcon } from "./icons";
 import { TOUR_TAB_EVENT } from "./GuidedTour";
 
-type TabId = "wizard" | "compare" | "rules" | "calculator" | "flow" | "taric" | "procedures" | "updates" | "glossary" | "quiz" | "fuel" | "portcall";
-
-type Group = { id: string; label: Key; hint: Key; Icon: typeof TruckIcon; tabs: { id: TabId; label: Key }[] };
+type Group = { id: string; label: Key; hint: Key; Icon: typeof TruckIcon; tabs: { id: SectionId; label: Key }[] };
 
 const GROUPS: Group[] = [
   { id: "incoterms", label: "groupIncoterms", hint: "groupIncotermsHint", Icon: HandshakeIcon, tabs: [{ id: "wizard", label: "tabWizard" }, { id: "compare", label: "tabCompare" }, { id: "rules", label: "tabRules" }] },
@@ -43,8 +44,7 @@ const GROUPS: Group[] = [
   { id: "transport", label: "groupTransport", hint: "groupTransportHint", Icon: TruckIcon, tabs: [{ id: "portcall", label: "tabPortCall" }, { id: "fuel", label: "tabFuel" }] },
   { id: "learn", label: "groupLearn", hint: "groupLearnHint", Icon: BookIcon, tabs: [{ id: "glossary", label: "tabGlossary" }, { id: "quiz", label: "tabQuiz" }] },
 ];
-const ALL_TABS = GROUPS.flatMap((g) => g.tabs.map((t) => t.id));
-const groupOf = (id: TabId) => GROUPS.find((g) => g.tabs.some((x) => x.id === id)) ?? GROUPS[0];
+const groupOf = (id: SectionId) => GROUPS.find((g) => g.tabs.some((x) => x.id === id)) ?? GROUPS[0];
 
 export type Mode = NonNullable<WizardAnswers["transport"]>;
 
@@ -57,20 +57,20 @@ export interface ShipmentState {
   mode: Mode;
 }
 
-export default function Workspace() {
+export default function Workspace({ section }: { section?: SectionId }) {
   const { t, lang } = useLang();
-  const [tab, setTab] = useState<TabId>("wizard");
+  const [tab, setTab] = useState<SectionId>(section ?? "wizard");
   const [shipment, setShipment] = useState<ShipmentState>({ value: 20000, duty: 4, vat: 21, costs: { ...DEFAULT_COSTS }, mode: "sea" });
   const [selected, setSelected] = useState<string[]>(["EXW", "FCA", "CIF", "DAP", "DDP"]);
   // Last section opened in each area, so switching areas returns to it.
-  const [lastIn, setLastIn] = useState<Record<string, TabId>>({});
+  const [lastIn, setLastIn] = useState<Record<string, SectionId>>({});
   const active = groupOf(tab);
 
-  // Deep links: #calculator, #taric, ... keep the active tab in the URL.
+  // The address names the open section. Old #calculator, #taric, ... links move to it.
   useEffect(() => {
     const read = () => {
-      const h = window.location.hash.slice(1) as TabId;
-      if (ALL_TABS.includes(h)) setTab(h);
+      const h = window.location.hash.slice(1);
+      if (isSectionId(h)) go(h);
     };
     read();
     window.addEventListener("hashchange", read);
@@ -80,17 +80,25 @@ export default function Workspace() {
   // The guided tour opens the section of each step.
   useEffect(() => {
     const onTour = (e: Event) => {
-      const id = (e as CustomEvent<{ tab: string }>).detail?.tab as TabId;
-      if (ALL_TABS.includes(id)) go(id);
+      const id = (e as CustomEvent<{ tab: string }>).detail?.tab;
+      if (isSectionId(id)) go(id);
     };
     window.addEventListener(TOUR_TAB_EVENT, onTour);
     return () => window.removeEventListener(TOUR_TAB_EVENT, onTour);
   }, []);
 
-  function go(id: TabId) {
+  // Changing section or language does not load a page, so the browser title follows here.
+  const pathname = usePathname();
+  useEffect(() => {
+    const page = parsePath(pathname);
+    if (page) document.title = pageSeo(page.lang, page.section).title;
+  }, [pathname]);
+
+  function go(id: SectionId) {
     setTab(id);
     setLastIn((m) => ({ ...m, [groupOf(id).id]: id }));
-    history.replaceState(null, "", `#${id}`);
+    // The language comes from the address: the listeners above keep the first render's `lang`.
+    history.replaceState(null, "", pathFor(parsePath(window.location.pathname)?.lang ?? "en", id));
   }
 
   return (

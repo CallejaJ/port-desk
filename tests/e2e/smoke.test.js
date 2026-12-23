@@ -125,10 +125,48 @@ test("/es serves Spanish preview tags and opens in Spanish", async () => {
   await page.getByRole("button", { name: /^Aduanas/ }).waitFor();
   await page.locator('.lang-btn[data-lang="en"]').click();
   await page.getByRole("button", { name: /^Customs/ }).waitFor();
-  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/#calculator");
+  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/duty-vat-calculator");
   await page.locator('.lang-btn[data-lang="es"]').click();
   await page.getByRole("button", { name: /^Aduanas/ }).waitFor();
-  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/es#calculator");
+  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/es/calculadora-aranceles-iva");
+  await page.close();
+});
+
+test("every section page serves its own preview tags in both languages", async () => {
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/").filter((p) => !p.endsWith(".txt"));
+  assert.equal(paths.length, 26); // home and 12 sections, in two languages
+  const seen = { "og:title": new Set(), "og:description": new Set(), "og:image": new Set() };
+  for (const path of paths) {
+    const res = await fetch(base + path);
+    assert.equal(res.status, 200, path);
+    const html = await res.text();
+    for (const [property, values] of Object.entries(seen)) values.add(html.match(new RegExp(`property="${property}" content="([^"]+)"`))[1]);
+  }
+  for (const [property, values] of Object.entries(seen)) assert.equal(values.size, paths.length, property);
+  for (const image of seen["og:image"]) assert.equal((await fetch(base + new URL(image).pathname)).status, 200, image);
+});
+
+test("a section page opens its section and the address follows the tabs", async () => {
+  const page = await newPage();
+  await page.goto(`${base}/es/glosario`);
+  assert.match(await page.locator("h1.section-title").innerText(), /Glosario portuario/);
+  assert.equal(await page.title(), "Glosario portuario y aduanero | PortDesk");
+  await page.locator(".area-card", { hasText: "Aduanas" }).click();
+  await page.getByRole("tab", { name: "TARIC" }).click();
+  await page.waitForFunction(() => document.title === "Lector de códigos TARIC | PortDesk");
+  assert.equal(await page.evaluate(() => location.pathname), "/es/taric");
+  await page.close();
+});
+
+test("the home address follows a stored Spanish choice, so the copied link is the Spanish one", async () => {
+  const page = await newPage();
+  await page.addInitScript(() => localStorage.setItem("lang", "es"));
+  await page.goto(base);
+  await page.waitForFunction(() => location.pathname === "/es");
+  await page.goto(`${base}/#taric`);
+  await page.waitForFunction(() => location.pathname === "/es/taric" && location.hash === "");
+  assert.match(await page.locator("h1.section-title").innerText(), /código TARIC/);
   await page.close();
 });
 

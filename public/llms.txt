@@ -31,4 +31,5 @@ PortDesk es una guía gratuita de operaciones portuarias y aduaneras en la UE y 
 
 - App: https://portdesk.vercel.app/
 - App in Spanish: https://portdesk.vercel.app/es
+- Every section page in both languages: https://portdesk.vercel.app/sitemap.xml
 - Author: https://jorgecalleja.dev
