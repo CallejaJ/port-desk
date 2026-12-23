@@ -121,6 +121,7 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 | Component | Role |
 |---|---|
 | **App shell** (`app/layout.tsx`) | Metadata, theme script, JSON-LD, language and motion providers |
+| **Language routes** (`app/page.tsx`, `app/es/page.tsx`) | The same workspace in English and Spanish, each with its own link preview |
 | **Workspace** (`components/Workspace.tsx`) | Two-level navigation (area cards, then section tabs) with `#hash` deep links and the shipment shared by wizard and comparator |
 | **UI components** (`components/`) | Glass header, footer, toggles and one component per section |
 | **Cost engine** (`lib/incoterms.ts`) | Rules, cost split by rule, EU duty and VAT method and wizard scoring |
@@ -153,11 +154,11 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 
 ## Testing Strategy
 
-Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link, the language switch and the guided tour. CI runs `npm test` and `npm run build` on every pull request.
+Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link, the language switch, the `/es` page and its preview tags, and the guided tour. CI runs `npm test` and `npm run build` on every pull request.
 
 ## Localization
 
-Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical keys, enforced by TypeScript; regulatory content uses `{ en, es }` objects in `lib/content/`. `LanguageProvider` defaults to English, restores the stored choice from `localStorage`, and updates `<html lang>`.
+Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical keys, enforced by TypeScript; regulatory content uses `{ en, es }` objects in `lib/content/`. `LanguageProvider` defaults to English, restores the stored choice from `localStorage`, and updates `<html lang>`. `/es` always opens in Spanish and has its own title, description and preview image (`og-es.png`); the ES/EN toggle keeps the address in step with the language.
 
 ## Project Setup
 

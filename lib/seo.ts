@@ -1,8 +1,50 @@
+import type { Metadata } from "next";
+import type { Lang } from "./strings";
 import { AUTHOR, GEO, SITE_NAME, SITE_URL, VERSION } from "./site";
 
-export const SEO_TITLE = `${SITE_NAME}: Incoterms, EU customs and port operations desk`;
-export const SEO_DESCRIPTION =
-  "Free desk guide for port and customs work in the EU and Spain: Incoterms 2020, customs value, duty and import VAT, TARIC codes and summary declarations.";
+/** Path of each language version. The root is English; the root also honours a stored choice. */
+export const LANG_PATHS: Record<Lang, string> = { en: "/", es: "/es" };
+
+/** Search and link-preview texts of each language version. Images come from tools/scripts/og.mjs. */
+export const SEO: Record<Lang, { title: string; description: string; locale: string; image: string; imageAlt: string }> = {
+  en: {
+    title: `${SITE_NAME}: Incoterms, EU customs and port operations desk`,
+    description:
+      "Free desk guide for port and customs work in the EU and Spain: Incoterms 2020, customs value, duty and import VAT, TARIC codes and summary declarations.",
+    locale: "en_US",
+    image: "/og.png",
+    imageAlt: `${SITE_NAME} screenshot`,
+  },
+  es: {
+    title: `${SITE_NAME}: Incoterms, aduanas UE y operaciones portuarias`,
+    description:
+      "Guía de mesa gratuita de operaciones portuarias y aduaneras en la UE y España: Incoterms 2020, valor en aduana, aranceles e IVA, TARIC y declaraciones sumarias.",
+    locale: "es_ES",
+    image: "/og-es.png",
+    imageAlt: `${SITE_NAME}, guía de operaciones portuarias y aduaneras`,
+  },
+};
+
+/** Metadata that changes with the language: title, description, canonical, hreflang and link previews. */
+export function localizedMetadata(lang: Lang): Metadata {
+  const { title, description, locale, image, imageAlt } = SEO[lang];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: LANG_PATHS[lang], languages: { ...LANG_PATHS, "x-default": LANG_PATHS.en } },
+    openGraph: {
+      type: "website",
+      url: LANG_PATHS[lang],
+      siteName: SITE_NAME,
+      title,
+      description,
+      locale,
+      alternateLocale: [SEO[lang === "en" ? "es" : "en"].locale],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
 
 export const BREADCRUMBS = [
   { name: AUTHOR.name, url: AUTHOR.url },
@@ -19,7 +61,7 @@ export function structuredData() {
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: SITE_NAME,
-        description: SEO_DESCRIPTION,
+        description: SEO.en.description,
         inLanguage: ["en", "es"],
         publisher: { "@id": `${SITE_URL}/#author` },
       },
@@ -36,7 +78,7 @@ export function structuredData() {
         "@id": `${SITE_URL}/#app`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        description: SEO_DESCRIPTION,
+        description: SEO.en.description,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Any modern web browser",
         inLanguage: ["en", "es"],
