@@ -121,8 +121,9 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 | Component | Role |
 |---|---|
 | **App shell** (`app/layout.tsx`) | Metadata, theme script, JSON-LD, language and motion providers |
-| **Language routes** (`app/page.tsx`, `app/es/page.tsx`) | The same workspace in English and Spanish, each with its own link preview |
-| **Workspace** (`components/Workspace.tsx`) | Two-level navigation (area cards, then section tabs) with `#hash` deep links and the shipment shared by wizard and comparator |
+| **Page routes** (`app/page.tsx`, `app/[section]/`, `app/es/`) | One address per section and language, each with its own title, description and link preview |
+| **Section table** (`lib/sections.ts`) | Address, title and description of every section in both languages |
+| **Workspace** (`components/Workspace.tsx`) | Two-level navigation (area cards, then section tabs) that keeps the address in step with the open section, and the shipment shared by wizard and comparator |
 | **UI components** (`components/`) | Glass header, footer, toggles and one component per section |
 | **Cost engine** (`lib/incoterms.ts`) | Rules, cost split by rule, EU duty and VAT method and wizard scoring |
 | **Customs engine** (`lib/customsValue.ts`) | Customs value, duty, import VAT and low-value e-commerce charges |
@@ -150,15 +151,19 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 273 port, customs, transport, trade and tax terms filterable by topic
 8. **Bilingual interface** — Spanish and English with the choice remembered per browser
 9. **Guided tour** — a spotlight walkthrough of every area on the first visit, restartable from the header "?" button
-10. **Search and AI ready** — structured data, sitemap, robots rules for AI crawlers and `llms.txt`
+10. **Search and AI ready** — one page and preview image per section and language, structured data, sitemap, robots rules for AI crawlers and `llms.txt`
 
 ## Testing Strategy
 
-Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link, the language switch, the `/es` page and its preview tags, and the guided tour. CI runs `npm test` and `npm run build` on every pull request.
+Jest unit tests in `lib/__tests__/` cover rule integrity, the cost split, the EU customs value for every Incoterm, freight share, additions and deductions, duty and VAT, the low-value regime across its key dates, the TARIC parser and the shape of every content module (bilingual text, sorted dates, valid quiz answers). Playwright E2E tests in `tests/e2e/` run against the static export and check the wizard, the calculator, the TARIC link, the language switch, the preview tags and images of all 26 pages, the section addresses, and the guided tour. CI runs `npm test` and `npm run build` on every pull request.
 
 ## Localization
 
-Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical keys, enforced by TypeScript; regulatory content uses `{ en, es }` objects in `lib/content/`. `LanguageProvider` defaults to English, restores the stored choice from `localStorage`, and updates `<html lang>`. `/es` always opens in Spanish and has its own title, description and preview image (`og-es.png`); the ES/EN toggle keeps the address in step with the language.
+Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical keys, enforced by TypeScript; regulatory content uses `{ en, es }` objects in `lib/content/`. `LanguageProvider` defaults to English, restores the stored choice from `localStorage`, and updates `<html lang>`. Pages under `/es` always open in Spanish, and the address follows the active language and section, so a copied link previews what is on screen.
+
+## Link Previews
+
+Every section has its own page in English (`/taric`, `/glossary`) and Spanish (`/es/taric`, `/es/glosario`), with its own title, description and 1200×630 image: the logo with an icon badge for the section. The texts live in `lib/sections.ts`; after changing a title, regenerate the images with `node tools/scripts/og.mjs` (Node 22.18 or later).
 
 ## Project Setup
 

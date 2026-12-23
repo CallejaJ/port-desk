@@ -9,8 +9,9 @@ PortDesk is a static Next.js export that runs entirely in the browser. There is 
 | Component | Location | Role |
 |---|---|---|
 | **App shell** | `app/layout.tsx` | Metadata, theme script, JSON-LD, language and motion providers, header and footer |
-| **Language routes** | `app/page.tsx`, `app/es/page.tsx` | Same workspace at `/` (English) and `/es` (Spanish), each with its own title, description and preview image from `lib/seo.ts` |
-| **Workspace** | `components/Workspace.tsx` | Two-level navigation (area cards, then section tabs) with `#hash` deep links and the shipment shared by wizard and comparator |
+| **Page routes** | `app/page.tsx`, `app/[section]/page.tsx`, `app/es/` | Same workspace opened at one section, in English (`/taric`) or Spanish (`/es/taric`), with its own metadata |
+| **Section table** | `lib/sections.ts` | Address, title and description of each section by language; `lib/seo.ts` builds the metadata from it |
+| **Workspace** | `components/Workspace.tsx` | Two-level navigation (area cards, then section tabs) that keeps the address in step with the open section (old `#hash` links still work), and the shipment shared by wizard and comparator |
 | **Incoterms tools** | `components/Wizard.tsx`, `Comparator.tsx`, `CostChain.tsx`, `RulesGuide.tsx` | Recommendation, cost split by rule and the 11-segment chain |
 | **Customs tools** | `components/DutyCalculator.tsx`, `TaricExplorer.tsx` | Customs value, duty, VAT, low-value charges and the TARIC code reader |
 | **Reference sections** | `components/DeclarationsFlow.tsx`, `Procedures.tsx`, `Updates.tsx`, `Glossary.tsx`, `Quiz.tsx` | Render the content modules |

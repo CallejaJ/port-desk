@@ -1,14 +1,18 @@
 import type { MetadataRoute } from "next";
-import { LANG_PATHS } from "@/lib/seo";
+import { SECTION_IDS, pathFor, type SectionId } from "@/lib/sections";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { en: SITE_URL, es: `${SITE_URL}${LANG_PATHS.es}` };
+  // One entry per language of the home page or of a section, linked to each other.
+  const page = (priority: number, section?: SectionId): MetadataRoute.Sitemap => {
+    const languages = { en: (SITE_URL + pathFor("en", section)).replace(/\/$/, ""), es: SITE_URL + pathFor("es", section) };
+    return Object.values(languages).map((url) => ({ url, changeFrequency: "monthly", priority, lastModified: new Date(), alternates: { languages } }));
+  };
   return [
-    { url: languages.en, changeFrequency: "monthly", priority: 1, lastModified: new Date(), alternates: { languages } },
-    { url: languages.es, changeFrequency: "monthly", priority: 1, lastModified: new Date(), alternates: { languages } },
+    ...page(1),
+    ...SECTION_IDS.flatMap((id) => page(0.8, id)),
     { url: `${SITE_URL}/llms.txt`, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

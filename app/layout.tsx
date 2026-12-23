@@ -45,8 +45,8 @@ export const viewport: Viewport = {
   themeColor: "#0f172a",
 };
 
-// The static HTML is shared by both languages, so /es corrects <html lang> before the first paint.
-const langScript = `if(/^\\/es\\/?$/.test(location.pathname))document.documentElement.lang='es';`;
+// The static HTML is shared by both languages, so /es pages correct <html lang> before the first paint.
+const langScript = `if(/^\\/es(\\/|$)/.test(location.pathname))document.documentElement.lang='es';`;
 
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
