@@ -71,7 +71,7 @@ The `src/api/` and `src/persistence/` folders from the generic layout map to `ap
 ## Design Rules (summary)
 
 - **Palette**: slate backgrounds and turquoise accent. Dark theme is the default; light theme via `html[data-theme="light"]`. Use only the tokens in `docs/design-system.md`; never hard-code a color in a component.
-- **Background**: dot grid on `body` (`radial-gradient` of `--grid-dot`, 16 px).
+- **Background**: PortDesk override (ADR 0006): grid of 1 px `--grid-line` lines every 32 px on `body`, softened by patches of `--bg` fixed to the viewport (`body::before`).
 - **Layout**: PortDesk override (ADR 0003): a centred column of `--frame-max: 1280px` with `--frame-pad` side margins of 64 px (32 px under 900 px, 16 px under 640 px). Header, page intro, main and footer share that frame.
 - **Header**: sticky glass bar with logo, brand name with the accent part in `--accent`, **Beta** badge, then the ES/EN toggle and the theme toggle on the right.
 - **Page intro**: one-paragraph legend under the header. PortDesk override (ADR 0003): the breadcrumbs stay in the markup and JSON-LD but are visually hidden.
