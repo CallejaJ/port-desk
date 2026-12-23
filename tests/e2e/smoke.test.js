@@ -110,6 +110,28 @@ test("language toggle switches the interface to Spanish", async () => {
   await page.close();
 });
 
+test("/es serves Spanish preview tags and opens in Spanish", async () => {
+  // Link previews read the raw HTML, so check it without running scripts.
+  const html = await (await fetch(`${base}/es`)).text();
+  assert.match(html, /<meta property="og:title" content="PortDesk: Incoterms, aduanas UE/);
+  assert.match(html, /<meta property="og:image" content="[^"]+\/og-es\.png"/);
+  assert.match(html, /<meta property="og:url" content="[^"]+\/es"/);
+  assert.equal((await fetch(`${base}/og-es.png`)).status, 200);
+
+  const page = await newPage();
+  await page.addInitScript(() => localStorage.getItem("lang") ?? localStorage.setItem("lang", "en"));
+  await page.goto(`${base}/es#calculator`);
+  assert.equal(await page.locator("html").getAttribute("lang"), "es");
+  await page.getByRole("button", { name: /^Aduanas/ }).waitFor();
+  await page.locator('.lang-btn[data-lang="en"]').click();
+  await page.getByRole("button", { name: /^Customs/ }).waitFor();
+  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/#calculator");
+  await page.locator('.lang-btn[data-lang="es"]').click();
+  await page.getByRole("button", { name: /^Aduanas/ }).waitFor();
+  assert.equal(await page.evaluate(() => location.pathname + location.hash), "/es#calculator");
+  await page.close();
+});
+
 test("guided tour opens on the first visit, opens each section and closes with Esc", async () => {
   const page = await browser.newPage();
   await page.goto(base);

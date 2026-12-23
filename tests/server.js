@@ -10,8 +10,9 @@ function serve(root, port = 0) {
     const url = decodeURIComponent((req.url || "/").split("?")[0]);
     let file = path.join(root, url);
     if (!file.startsWith(root)) return res.writeHead(403).end();
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
-    if (!fs.existsSync(file) && fs.existsSync(file + ".html")) file += ".html";
+    // A route such as /es exports both es.html and an es/ folder of payloads; the page wins, as on Vercel.
+    if (fs.existsSync(file + ".html")) file += ".html";
+    else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file)) return res.writeHead(404).end("not found");
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
     fs.createReadStream(file).pipe(res);

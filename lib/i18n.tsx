@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
+import { usePathname } from "next/navigation";
+import { LANG_PATHS } from "./seo";
 import { STRINGS, en, type Key, type Lang } from "./strings";
 
 export type { Lang, Key };
@@ -20,7 +22,8 @@ interface LangContext {
 const Ctx = createContext<LangContext | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  // /es is always Spanish, also in the static HTML; elsewhere the stored choice applies.
+  const [lang, setLangState] = useState<Lang>(usePathname() === LANG_PATHS.es ? "es" : "en");
 
   useEffect(() => {
     try {
@@ -37,6 +40,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem("lang", l);
     } catch {}
+    // Keep the address in step with the language, so a copied link previews in it.
+    const { pathname, search, hash } = window.location;
+    if (Object.values(LANG_PATHS).includes(pathname)) window.history.replaceState(null, "", LANG_PATHS[l] + search + hash);
   }, []);
 
   const dict = STRINGS[lang] as Dict;
