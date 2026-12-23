@@ -1,17 +1,11 @@
 // Renders the link-preview images (1200x630) with the shared dark palette and dot grid:
-// public/og.png and public/og-es.png for the home page, public/og/<lang>/<section>.png for each section.
-// Every section shows the logo with its own icon badge. Needs Node 22.18+ (it imports a .ts file).
+// public/og.png for the home page and public/og/<section>.png for each section.
+// They show the logo alone, with an icon badge per section and no text, so both languages share them.
 // Usage: PLAYWRIGHT_CHROMIUM=/path/to/chrome node tools/scripts/og.mjs
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
-import { SECTIONS } from "../../lib/sections.ts";
 
-const HOME = {
-  en: { path: "public/og.png", title: "Incoterms, EU customs and port operations" },
-  es: { path: "public/og-es.png", title: "Incoterms, aduanas UE y operaciones portuarias" },
-};
-
-// 24x24 stroke icons, one per section.
+// 24x24 stroke icons, one per section id of lib/sections.ts.
 const ICONS = {
   wizard: '<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
   compare: '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="M5 7l-3 8c1.8 1.3 4.2 1.3 6 0zM19 7l-3 8c1.8 1.3 4.2 1.3 6 0z"/>',
@@ -29,32 +23,23 @@ const ICONS = {
 
 const logo = (await readFile("public/favicon.svg", "utf8")).replace("<svg", '<svg style="width:100%;height:100%;display:block"');
 
-const badge = (icon) => `<div style="position:absolute;top:-34px;right:-34px;width:148px;height:148px;box-sizing:border-box;border-radius:50%;
-  background:#14b8a6;border:10px solid #0f172a;display:grid;place-items:center">
-  <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>`;
+const badge = (icon) => `<div style="position:absolute;top:-34px;right:-52px;width:190px;height:190px;box-sizing:border-box;border-radius:50%;
+  background:#14b8a6;border:12px solid #0f172a;display:grid;place-items:center">
+  <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>`;
 
-const html = (title, icon) => `<html><body style="margin:0">
-<div style="width:1200px;height:630px;box-sizing:border-box;padding:0 80px;display:flex;align-items:center;gap:84px;
-  background:#0f172a radial-gradient(rgba(148,163,184,.16) 1.1px, transparent 1.5px) 0 0/16px 16px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#e2e8f0">
-  <div style="position:relative;flex:none;width:360px;height:360px">
-    <div style="width:100%;height:100%;border-radius:80px;overflow:hidden;box-shadow:0 0 0 3px #334155">${logo}</div>
-    ${icon ? badge(icon) : ""}
-  </div>
-  <div>
-    <div style="font-size:52px;font-weight:800;letter-spacing:-1px">Port<span style="color:#14b8a6">Desk</span></div>
-    <div style="margin-top:18px;font-size:68px;font-weight:700;line-height:1.12;letter-spacing:-1.5px;text-wrap:balance">${title}</div>
-  </div>
+const html = (icon) => `<html><body style="margin:0">
+<div style="width:1200px;height:630px;display:grid;place-items:center;
+  background:#0f172a radial-gradient(rgba(148,163,184,.16) 1.1px, transparent 1.5px) 0 0/16px 16px">
+  <div style="position:relative;width:500px;height:500px">${logo}${icon ? badge(icon) : ""}</div>
 </div></body></html>`;
 
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const [lang, home] of Object.entries(HOME)) {
-  await mkdir(`public/og/${lang}`, { recursive: true });
-  const cards = [{ ...home }, ...Object.entries(SECTIONS).map(([id, s]) => ({ path: `public/og/${lang}/${id}.png`, title: s[lang].title, icon: ICONS[id] }))];
-  for (const { path, title, icon } of cards) {
-    await page.setContent(html(title, icon));
-    await page.screenshot({ path });
-    console.log(path);
-  }
+await mkdir("public/og", { recursive: true });
+const cards = [["public/og.png"], ...Object.entries(ICONS).map(([id, icon]) => [`public/og/${id}.png`, icon])];
+for (const [path, icon] of cards) {
+  await page.setContent(html(icon));
+  await page.screenshot({ path });
+  console.log(path);
 }
 await browser.close();

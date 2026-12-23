@@ -1,5 +1,4 @@
 // Sections of the app and their address, title and description in each language.
-// Type-only imports: tools/scripts/og.mjs loads this file directly with Node.
 import type { Lang } from "./strings";
 
 export type SectionId =
@@ -11,7 +10,7 @@ export type SectionId =
 export interface SectionPage {
   /** Last part of the address: /<slug> in English, /es/<slug> in Spanish. */
   slug: string;
-  /** Page title and heading of the preview image. */
+  /** Page title, also shown in link previews. */
   title: string;
   /** Under 160 characters, so search results and link previews show it whole. */
   description: string;

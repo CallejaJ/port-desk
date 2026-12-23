@@ -9,7 +9,7 @@ The language lived only in `localStorage`, so every shared link previewed in Eng
 
 ## Decision
 
-`/es` renders the same workspace in Spanish with its own title, description, canonical and `og-es.png`. `/` stays English by default and still honours the stored choice. The ES/EN toggle moves the address between `/` and `/es`.
+`/es` renders the same workspace in Spanish with its own title, description, canonical and preview image (shared with English since ADR 0005). `/` stays English by default and still honours the stored choice. The ES/EN toggle moves the address between `/` and `/es`.
 
 ## Alternatives
 
