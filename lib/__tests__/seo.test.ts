@@ -38,10 +38,12 @@ describe("localizedMetadata", () => {
     expect(existsSync(`public${image}`)).toBe(true);
   });
 
-  it("does not repeat a title, description or image", () => {
-    for (const field of ["title", "description", "image"] as const) {
+  it("does not repeat a title or description, and gives each section its own image", () => {
+    for (const field of ["title", "description"] as const) {
       expect(new Set(ALL.map(([lang, section]) => pageSeo(lang, section)[field])).size).toBe(ALL.length);
     }
+    expect(new Set(PAGES.map((section) => pageSeo("en", section).image)).size).toBe(PAGES.length);
+    for (const section of PAGES) expect(pageSeo("es", section).image).toBe(pageSeo("en", section).image);
   });
 
   it("keeps the brand once in section titles", () => {

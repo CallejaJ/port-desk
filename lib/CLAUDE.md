@@ -2,7 +2,7 @@
 
 - Framework-free logic: no React imports except `i18n.tsx`.
 - `strings.ts` holds every UI string in `en` and `es`; adding a key to one language without the other is a type error.
-- `sections.ts` holds the address, title and description of every section. It takes type-only imports, because `tools/scripts/og.mjs` loads it with Node. After changing a title, run that script. Do not change a published slug without a redirect.
+- `sections.ts` holds the address, title and description of every section. A new section also needs an icon in `tools/scripts/og.mjs`; run that script to render its preview image. Do not change a published slug without a redirect.
 - `site.ts` is the only place for the URL, brand, version, author and geo data.
 - Every exported function with logic has a test in `__tests__/`.
 - `incoterms.ts` is the cost-chain engine (11 segments, 11 rules, comparator, wizard scoring).

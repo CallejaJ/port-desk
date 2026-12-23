@@ -9,7 +9,7 @@ The 12 sections were tabs of one page, addressed with `#taric`. Browsers do not 
 
 ## Decision
 
-Each section gets a static page per language (`/glossary`, `/es/glosario`) with its own metadata and an image that adds a section icon to the logo. Switching tabs or language still happens in the browser and only rewrites the address. A stored Spanish choice also moves the address to `/es`.
+Each section gets a static page per language (`/glossary`, `/es/glosario`) with its own metadata and an image that adds a section icon to the logo. The images carry no text, at Jorge's request, so both languages share them. Switching tabs or language still happens in the browser and only rewrites the address. A stored Spanish choice also moves the address to `/es`.
 
 ## Alternatives
 
@@ -22,4 +22,4 @@ Each section gets a static page per language (`/glossary`, `/es/glosario`) with 
 
 - 26 addresses with their own preview, listed in the sitemap
 - Old `#section` links open the section and move to the new address, but keep the generic preview
-- The images are committed files: run `tools/scripts/og.mjs` after changing a title
+- The images are committed files: a new section needs an icon in `tools/scripts/og.mjs`

@@ -114,9 +114,9 @@ test("/es serves Spanish preview tags and opens in Spanish", async () => {
   // Link previews read the raw HTML, so check it without running scripts.
   const html = await (await fetch(`${base}/es`)).text();
   assert.match(html, /<meta property="og:title" content="PortDesk: Incoterms, aduanas UE/);
-  assert.match(html, /<meta property="og:image" content="[^"]+\/og-es\.png"/);
+  assert.match(html, /<meta property="og:image" content="[^"]+\/og\.png"/);
   assert.match(html, /<meta property="og:url" content="[^"]+\/es"/);
-  assert.equal((await fetch(`${base}/og-es.png`)).status, 200);
+  assert.equal((await fetch(`${base}/og.png`)).status, 200);
 
   const page = await newPage();
   await page.addInitScript(() => localStorage.getItem("lang") ?? localStorage.setItem("lang", "en"));
@@ -143,7 +143,9 @@ test("every section page serves its own preview tags in both languages", async (
     const html = await res.text();
     for (const [property, values] of Object.entries(seen)) values.add(html.match(new RegExp(`property="${property}" content="([^"]+)"`))[1]);
   }
-  for (const [property, values] of Object.entries(seen)) assert.equal(values.size, paths.length, property);
+  assert.equal(seen["og:title"].size, paths.length);
+  assert.equal(seen["og:description"].size, paths.length);
+  assert.equal(seen["og:image"].size, paths.length / 2); // no text in the images, so both languages share them
   for (const image of seen["og:image"]) assert.equal((await fetch(base + new URL(image).pathname)).status, 200, image);
 });
 

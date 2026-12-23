@@ -151,7 +151,7 @@ The 2026 updates section is a dated timeline of changes that affect EU and Spani
 7. **Self-test and glossary** — a bank of 118 explained questions drawn at random in rounds of 12 and 273 port, customs, transport, trade and tax terms filterable by topic
 8. **Bilingual interface** — Spanish and English with the choice remembered per browser
 9. **Guided tour** — a spotlight walkthrough of every area on the first visit, restartable from the header "?" button
-10. **Search and AI ready** — one page and preview image per section and language, structured data, sitemap, robots rules for AI crawlers and `llms.txt`
+10. **Search and AI ready** — one page per section and language with its own link preview, structured data, sitemap, robots rules for AI crawlers and `llms.txt`
 
 ## Testing Strategy
 
@@ -163,7 +163,7 @@ Strings live in `lib/strings.ts` as `en` and `es` dictionaries with identical ke
 
 ## Link Previews
 
-Every section has its own page in English (`/taric`, `/glossary`) and Spanish (`/es/taric`, `/es/glosario`), with its own title, description and 1200×630 image: the logo with an icon badge for the section. The texts live in `lib/sections.ts`; after changing a title, regenerate the images with `node tools/scripts/og.mjs` (Node 22.18 or later).
+Every section has its own page in English (`/taric`, `/glossary`) and Spanish (`/es/taric`, `/es/glosario`), with its own title, description and 1200×630 image: the logo with an icon badge for the section and no text, shared by both languages. The texts live in `lib/sections.ts`; the images are rendered by `node tools/scripts/og.mjs`, which needs an icon for each new section.
 
 ## Project Setup
 

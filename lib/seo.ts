@@ -18,7 +18,7 @@ export const SEO: Record<Lang, { title: string; description: string; locale: str
     description:
       "Guía de mesa gratuita de operaciones portuarias y aduaneras en la UE y España: Incoterms 2020, valor en aduana, aranceles e IVA, TARIC y declaraciones sumarias.",
     locale: "es_ES",
-    image: "/og-es.png",
+    image: "/og.png",
     imageAlt: `${SITE_NAME}, guía de operaciones portuarias y aduaneras`,
   },
 };
@@ -27,7 +27,7 @@ export const SEO: Record<Lang, { title: string; description: string; locale: str
 export function pageSeo(lang: Lang, section?: SectionId): { title: string; description: string; image: string; imageAlt: string } {
   if (!section) return SEO[lang];
   const { title, description } = SECTIONS[section][lang];
-  return { title: `${title} | ${SITE_NAME}`, description, image: `/og/${lang}/${section}.png`, imageAlt: `${SITE_NAME}: ${title}` };
+  return { title: `${title} | ${SITE_NAME}`, description, image: `/og/${section}.png`, imageAlt: `${SITE_NAME}: ${title}` };
 }
 
 /** Metadata that changes with the language and section: texts, canonical, hreflang and link previews. */
